@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Domie | Gestão Doméstica Inteligente — Harmonia e ordem para o seu lar</title>
-    
+
     <!-- SEO Meta Tags -->
     <meta name="description" content="O Domie ajuda empregadores domésticos a gerenciar empregados CLT de forma 100% automática e dentro da lei. Calcule folha, benefícios, 13º e eSocial sem depender de contador.">
     <meta name="keywords" content="eSocial Doméstico, Empregada Doméstica CLT, Gestão de Empregados, Cálculo de Décimo Terceiro, FGTS Doméstico, Folha de Pagamento Doméstica, Domie App">
     <meta name="author" content="Domie App">
-    
+
     <!-- Open Graph (Facebook / LinkedIn) -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://domie.app/">
@@ -99,8 +99,8 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        .bg-navy { 
-            background-color: var(--navy); 
+        .bg-navy {
+            background-color: var(--navy);
         }
 
         .bg-gold-gradient, .bg-gold-grad {
@@ -166,6 +166,38 @@
             outline: 2px solid #e9c176;
             outline-offset: 4px;
         }
+
+        /* Language toggle */
+        .lang-toggle {
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+            font-size: 12px;
+        }
+        .lang-toggle button {
+            border: none;
+            background: transparent;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+        .lang-toggle button.active {
+            background: var(--navy);
+            color: #fff;
+        }
+        .lang-toggle.lang-toggle-dark {
+            border-color: rgba(255,255,255,0.2);
+        }
+        .lang-toggle.lang-toggle-dark button {
+            color: rgba(255,255,255,0.6);
+        }
+        .lang-toggle.lang-toggle-dark button.active {
+            background: var(--gold-solid);
+            color: var(--navy);
+        }
     </style>
 </head>
 <body class="relative min-h-screen selection:bg-gold-dark selection:text-navy">
@@ -183,15 +215,19 @@
 
             <!-- Navegação Desktop -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide text-neutral-secondary" aria-label="Menu principal">
-                <a href="#funcionalidades" class="hover:text-navy transition-colors">Funcionalidades</a>
-                <a href="#como-funciona" class="hover:text-navy transition-colors">Como funciona</a>
-                <a href="#precos" class="hover:text-navy transition-colors">Preços</a>
-                <a href="#faq" class="hover:text-navy transition-colors">FAQ</a>
+                <a href="#funcionalidades" class="hover:text-navy transition-colors" data-i18n="nav.features">Funcionalidades</a>
+                <a href="#como-funciona" class="hover:text-navy transition-colors" data-i18n="nav.howItWorks">Como funciona</a>
+                <a href="#precos" class="hover:text-navy transition-colors" data-i18n="nav.pricing">Preços</a>
+                <a href="#faq" class="hover:text-navy transition-colors" data-i18n="nav.faq">FAQ</a>
             </nav>
 
-            <!-- CTA Header -->
+            <!-- CTA Header + Lang toggle -->
             <div class="hidden md:flex items-center gap-4">
-                <a href="#precos" class="px-5 py-2.5 rounded-full text-sm font-bold bg-gold-gradient text-navy hover:shadow-lg hover:brightness-105 active:scale-95 transition-all text-center" aria-label="Ver condições e começar a usar o Domie">
+                <div class="lang-toggle" id="lang-toggle-desktop">
+                    <button data-lang-btn="pt" class="active">PT</button>
+                    <button data-lang-btn="en">EN</button>
+                </div>
+                <a href="#precos" class="px-5 py-2.5 rounded-full text-sm font-bold bg-gold-gradient text-navy hover:shadow-lg hover:brightness-105 active:scale-95 transition-all text-center" aria-label="Ver condições e começar a usar o Domie" data-i18n="nav.cta">
                     Começar agora
                 </a>
             </div>
@@ -208,12 +244,18 @@
         <!-- Menu Mobile Drawer -->
         <div class="hidden md:hidden bg-white border-b border-custom shadow-soft" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu móvel">
             <div class="px-4 pt-2 pb-6 space-y-4 text-center">
-                <a href="#funcionalidades" class="block py-2.5 text-base font-semibold text-neutral-secondary hover:text-navy transition-colors">Funcionalidades</a>
-                <a href="#como-funciona" class="block py-2.5 text-base font-semibold text-neutral-secondary hover:text-navy transition-colors">Como funciona</a>
-                <a href="#precos" class="block py-2.5 text-base font-semibold text-neutral-secondary hover:text-navy transition-colors">Preços</a>
-                <a href="#faq" class="block py-2.5 text-base font-semibold text-neutral-secondary hover:text-navy transition-colors">FAQ</a>
+                <div class="flex justify-center">
+                    <div class="lang-toggle" id="lang-toggle-mobile">
+                        <button data-lang-btn="pt" class="active">PT</button>
+                        <button data-lang-btn="en">EN</button>
+                    </div>
+                </div>
+                <a href="#funcionalidades" class="block py-2.5 text-base font-semibold text-neutral-secondary hover:text-navy transition-colors" data-i18n="nav.features">Funcionalidades</a>
+                <a href="#como-funciona" class="block py-2.5 text-base font-semibold text-neutral-secondary hover:text-navy transition-colors" data-i18n="nav.howItWorks">Como funciona</a>
+                <a href="#precos" class="block py-2.5 text-base font-semibold text-neutral-secondary hover:text-navy transition-colors" data-i18n="nav.pricing">Preços</a>
+                <a href="#faq" class="block py-2.5 text-base font-semibold text-neutral-secondary hover:text-navy transition-colors" data-i18n="nav.faq">FAQ</a>
                 <hr class="border-custom/50 my-2">
-                <a href="#precos" class="block w-full py-3 rounded-full bg-gold-gradient text-navy font-bold text-center shadow-md active:scale-95 transition-all">
+                <a href="#precos" class="block w-full py-3 rounded-full bg-gold-gradient text-navy font-bold text-center shadow-md active:scale-95 transition-all" data-i18n="nav.cta">
                     Começar agora
                 </a>
             </div>
@@ -222,73 +264,66 @@
 
     <!-- HERO SECTION (2) -->
     <section class="relative pt-32 pb-20 md:pt-44 md:pb-28 bg-navy text-white overflow-hidden" id="hero">
-        <!-- Background Elements / Orbes de luz sutil -->
         <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full bg-blue-900/20 blur-[100px] pointer-events-none"></div>
         <div class="absolute bottom-1/10 right-1/10 w-[450px] h-[450px] rounded-full bg-amber-500/10 blur-[120px] pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-                
-                <!-- Informações do Hero (Esquerda) -->
+
                 <div class="lg:col-span-7 flex flex-col justify-center text-left space-y-6 md:space-y-8 z-10">
                     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-white/5 w-fit">
                         <span class="w-2.5 h-2.5 rounded-full bg-gold-light animate-pulse"></span>
-                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-white/90">Gestão doméstica inteligente</span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-white/90" data-i18n="hero.badge">Gestão doméstica inteligente</span>
                     </div>
 
-                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.1] font-sans">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.1] font-sans" data-i18n="hero.title">
                         Sua casa em ordem,<br>
                         <span class="text-gold-gradient">seus direitos seguros.</span>
                     </h1>
 
-                    <p class="text-lg sm:text-xl text-neutral-border leading-relaxed font-sans max-w-2xl">
+                    <p class="text-lg sm:text-xl text-neutral-border leading-relaxed font-sans max-w-2xl" data-i18n="hero.subtitle">
                         Harmonia e ordem para o seu lar. Deixe a burocracia do eSocial e a folha do seu empregado doméstico CLT no automático. Sem multa, sem complicação e sem taxas ocultas.
                     </p>
 
-                    <!-- CTAs -->
                     <div class="flex flex-col sm:flex-row gap-4">
                         <a href="#precos" class="px-8 py-4 rounded-full text-base font-bold bg-gold-gradient text-navy shadow-xl shadow-gold-dark/10 hover:shadow-gold-dark/20 hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 transition-all text-center flex items-center justify-center gap-2">
-                            Começar grátis hoje
+                            <span data-i18n="hero.ctaPrimary">Começar grátis hoje</span>
                             <svg class="w-5 h-5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                             </svg>
                         </a>
-                        <a href="#funcionalidades" class="px-8 py-4 rounded-full text-base font-semibold border border-white/20 text-white hover:bg-white/5 active:scale-95 transition-all text-center flex items-center justify-center gap-2">
+                        <a href="#funcionalidades" class="px-8 py-4 rounded-full text-base font-semibold border border-white/20 text-white hover:bg-white/5 active:scale-95 transition-all text-center flex items-center justify-center gap-2" data-i18n="hero.ctaSecondary">
                             Conhecer Recursos
                         </a>
                     </div>
 
-                    <!-- Trust indicators -->
                     <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-md">
                         <div>
                             <p class="text-2xl font-bold text-white font-sans">100%</p>
-                            <p class="text-xs text-neutral-border uppercase tracking-wider mt-1">Conforme a CLT</p>
+                            <p class="text-xs text-neutral-border uppercase tracking-wider mt-1" data-i18n="hero.trust1Label">Conforme a CLT</p>
                         </div>
                         <div>
                             <p class="text-2xl font-bold text-white font-sans">Zero</p>
-                            <p class="text-xs text-neutral-border uppercase tracking-wider mt-1">Multas de Prazo</p>
+                            <p class="text-xs text-neutral-border uppercase tracking-wider mt-1" data-i18n="hero.trust2Label">Multas de Prazo</p>
                         </div>
                         <div>
                             <p class="text-2xl font-bold text-white font-sans">LGPD</p>
-                            <p class="text-xs text-neutral-border uppercase tracking-wider mt-1">Dados Protegidos</p>
+                            <p class="text-xs text-neutral-border uppercase tracking-wider mt-1" data-i18n="hero.trust3Label">Dados Protegidos</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- MOCKUP CELULAR (Direita) (2) -->
+                <!-- MOCKUP CELULAR -->
                 <div class="lg:col-span-5 flex justify-center lg:justify-end z-10">
                     <div class="relative w-full max-w-[340px] sm:max-w-[360px] aspect-[9/19.5] rounded-[3rem] border-[10px] border-slate-800 bg-[#121214] shadow-2xl overflow-hidden ring-1 ring-white/10">
-                        
-                        <!-- Speaker / Dynamic Island CSS Mock -->
+
                         <div class="absolute top-[10px] left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-full z-30 flex items-center justify-center">
                             <span class="w-1.5 h-1.5 rounded-full bg-slate-900 mr-2"></span>
                             <span class="w-8 h-1 bg-slate-900 rounded-full"></span>
                         </div>
 
-                        <!-- Screen Content -->
                         <div class="w-full h-full bg-[#fbf9fb] p-5 pt-10 flex flex-col justify-between text-[#1b1b1e] relative select-none">
                             <div class="space-y-4">
-                                <!-- Top Bar App Mockup -->
                                 <div class="flex items-center justify-between pb-2 border-b border-[#e5e5ed]">
                                     <div class="flex items-center gap-2">
                                         <div class="w-8 h-8 rounded-lg bg-navy flex items-center justify-center shadow" style="background-color: #031632;">
@@ -298,7 +333,7 @@
                                         </div>
                                         <div>
                                             <p class="text-[10px] text-neutral-secondary font-medium uppercase tracking-wider">Dashboard</p>
-                                            <p class="text-xs font-bold text-navy">Bom dia, Ricardo</p>
+                                            <p class="text-xs font-bold text-navy" data-i18n="mock.greeting">Bom dia, Ricardo</p>
                                         </div>
                                     </div>
                                     <div class="w-7 h-7 rounded-full bg-amber-100 flex items-center justify-center border border-amber-200 text-xs font-bold text-amber-800">
@@ -306,56 +341,48 @@
                                     </div>
                                 </div>
 
-                                <!-- Signature Card Premium Gold Gradient -->
                                 <div class="bg-gold-gradient rounded-xl p-4 shadow-sm text-navy flex flex-col justify-between relative overflow-hidden transition-transform duration-300 hover:scale-[1.02]">
-                                    <!-- Sparkles pattern background -->
                                     <div class="absolute -right-4 -bottom-4 w-20 h-20 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center gap-1.5">
                                             <svg class="w-4 h-4 text-navy" fill="currentColor" viewBox="0 0 20 20">
                                                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
                                             </svg>
-                                            <span class="text-xs font-bold tracking-tight">Domie Plus · Ativo</span>
+                                            <span class="text-xs font-bold tracking-tight" data-i18n="mock.planActive">Domie Plus · Ativo</span>
                                         </div>
                                         <span class="text-[9px] bg-navy text-white px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Premium</span>
                                     </div>
                                     <div class="mt-4">
-                                        <p class="text-[10px] text-navy/70 uppercase tracking-widest font-semibold">Plano Contratado</p>
-                                        <p class="text-sm font-bold text-navy">Suporte Trabalhista CLT</p>
+                                        <p class="text-[10px] text-navy/70 uppercase tracking-widest font-semibold" data-i18n="mock.planLabel">Plano Contratado</p>
+                                        <p class="text-sm font-bold text-navy" data-i18n="mock.planName">Suporte Trabalhista CLT</p>
                                     </div>
                                 </div>
 
-                                <!-- Grid of METRIC CARDS -->
                                 <div class="grid grid-cols-2 gap-3">
-                                    <!-- Card Frequência -->
                                     <div class="bg-white rounded-xl p-3 border border-[#e5e5ed] shadow-sm flex flex-col justify-between">
-                                        <span class="text-[9px] font-bold text-neutral-secondary uppercase tracking-wider">Frequência</span>
+                                        <span class="text-[9px] font-bold text-neutral-secondary uppercase tracking-wider" data-i18n="mock.freqLabel">Frequência</span>
                                         <div class="my-1.5">
                                             <span class="text-lg font-extrabold text-navy font-sans">98%</span>
                                         </div>
-                                        <span class="text-[8px] text-emerald-600 font-semibold flex items-center gap-0.5">
+                                        <span class="text-[8px] text-emerald-600 font-semibold flex items-center gap-0.5" data-i18n="mock.freqNote">
                                             ● Este mês regular
                                         </span>
                                     </div>
-                                    <!-- Card Próximo Pagto JetBrains Mono OBRIGATORIO -->
                                     <div class="bg-navy rounded-xl p-3 shadow-md flex flex-col justify-between text-white relative overflow-hidden">
-                                        <span class="text-[9px] font-bold text-white/60 uppercase tracking-wider">Próximo Pagto.</span>
+                                        <span class="text-[9px] font-bold text-white/60 uppercase tracking-wider" data-i18n="mock.nextPaymentLabel">Próximo Pagto.</span>
                                         <div class="my-1.5">
-                                            <!-- Date formatted with JetBrains Mono -->
                                             <span class="text-base font-extrabold text-gold-light font-mono leading-none tracking-tight">05/12/2025</span>
                                         </div>
-                                        <span class="text-[8px] text-white/80 font-medium">eSocial DAE (dia 20)</span>
+                                        <span class="text-[8px] text-white/80 font-medium" data-i18n="mock.nextPaymentNote">eSocial DAE (dia 20)</span>
                                     </div>
                                 </div>
 
-                                <!-- Meus Funcionários List -->
                                 <div class="space-y-2">
                                     <div class="flex items-center justify-between">
-                                        <span class="text-[11px] font-extrabold text-navy uppercase tracking-wider">Meus Funcionários</span>
-                                        <button class="text-[10px] font-semibold text-brandAccent hover:underline" aria-label="Ver todos os funcionários">+ Adicionar</button>
+                                        <span class="text-[11px] font-extrabold text-navy uppercase tracking-wider" data-i18n="mock.employeesHeading">Meus Funcionários</span>
+                                        <button class="text-[10px] font-semibold text-brandAccent hover:underline" aria-label="Ver todos os funcionários" data-i18n="mock.addBtn">+ Adicionar</button>
                                     </div>
 
-                                    <!-- Employee 1 -->
                                     <div class="bg-white p-2.5 rounded-lg border border-[#e5e5ed] flex items-center justify-between shadow-sm hover:border-[#b3b4bc] transition-all">
                                         <div class="flex items-center gap-2">
                                             <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-700 uppercase">
@@ -363,16 +390,15 @@
                                             </div>
                                             <div>
                                                 <p class="text-xs font-bold text-navy leading-tight">Maria da Silva</p>
-                                                <p class="text-[9px] text-[#44474d] leading-none">Doméstica CLT</p>
+                                                <p class="text-[9px] text-[#44474d] leading-none" data-i18n="mock.role1">Doméstica CLT</p>
                                             </div>
                                         </div>
                                         <div class="flex flex-col items-end gap-1">
-                                            <span class="text-[8px] px-1.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 tracking-wider">ATIVO</span>
-                                            <span class="text-[8px] px-1.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-800 tracking-wider">PONTO OK</span>
+                                            <span class="text-[8px] px-1.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 tracking-wider" data-i18n="mock.statusActive">ATIVO</span>
+                                            <span class="text-[8px] px-1.5 py-0.5 rounded-full font-bold bg-blue-100 text-blue-800 tracking-wider" data-i18n="mock.statusTimeOk">PONTO OK</span>
                                         </div>
                                     </div>
 
-                                    <!-- Employee 2 -->
                                     <div class="bg-white p-2.5 rounded-lg border border-[#e5e5ed] flex items-center justify-between shadow-sm hover:border-[#b3b4bc] transition-all">
                                         <div class="flex items-center gap-2">
                                             <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-700 uppercase">
@@ -380,31 +406,29 @@
                                             </div>
                                             <div>
                                                 <p class="text-xs font-bold text-navy leading-tight">João Santos</p>
-                                                <p class="text-[9px] text-[#44474d] leading-none">Motorista CLT</p>
+                                                <p class="text-[9px] text-[#44474d] leading-none" data-i18n="mock.role2">Motorista CLT</p>
                                             </div>
                                         </div>
                                         <div class="flex flex-col items-end gap-1">
-                                            <span class="text-[8px] px-1.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 tracking-wider">ATIVO</span>
-                                            <span class="text-[8px] px-1.5 py-0.5 rounded-full font-bold bg-red-100 text-red-800 tracking-wider">ATRASO</span>
+                                            <span class="text-[8px] px-1.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 tracking-wider" data-i18n="mock.statusActive">ATIVO</span>
+                                            <span class="text-[8px] px-1.5 py-0.5 rounded-full font-bold bg-red-100 text-red-800 tracking-wider" data-i18n="mock.statusLate">ATRASO</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Bottom Button e eSocial status -->
                             <div class="pt-2 border-t border-[#e5e5ed] flex items-center justify-between text-[10px]">
                                 <span class="text-neutral-secondary font-medium flex items-center gap-1.5">
                                     <svg class="w-3.5 h-3.5 text-success" fill="currentColor" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                                     </svg>
-                                    Conectado ao eSocial
+                                    <span data-i18n="mock.esocialConnected">Conectado ao eSocial</span>
                                 </span>
-                                <span class="font-mono text-neutral-secondary font-bold">DAE Gerado</span>
+                                <span class="font-mono text-neutral-secondary font-bold" data-i18n="mock.daeGenerated">DAE Gerado</span>
                             </div>
 
                         </div>
 
-                        <!-- Home Indicator Bar -->
                         <div class="absolute bottom-[4px] left-1/2 -translate-x-1/2 w-32 h-1 bg-slate-800 rounded-full z-30"></div>
                     </div>
                 </div>
@@ -417,73 +441,65 @@
     <section class="py-20 md:py-28 bg-[#fbf9fb] border-b border-neutral-border" id="dores">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 fade-in">
-                <p class="text-sm font-bold uppercase tracking-widest text-[#44474d]">A Dor da Burocracia</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy">
+                <p class="text-sm font-bold uppercase tracking-widest text-[#44474d]" data-i18n="pain.eyebrow">A Dor da Burocracia</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy" data-i18n="pain.title">
                     Gerenciar empregado doméstico no Brasil hoje é estressante.
                 </h2>
                 <div class="h-1.5 w-16 bg-gold-dark mx-auto rounded-full"></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <!-- Problema 1 -->
                 <div class="bg-white p-8 rounded-xl border border-neutral-border shadow-sm flex flex-col justify-between hover:shadow-md transition-all duration-300 group fade-in">
                     <div class="space-y-4">
                         <div class="w-12 h-12 rounded-xl bg-red-50 text-error flex items-center justify-center group-hover:bg-red-100 transition-colors">
-                            <!-- Alerta / Perigo SVG -->
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-navy">Medo constante de multas</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed">
+                        <h3 class="text-xl font-bold text-navy" data-i18n="pain.card1Title">Medo constante de multas</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed" data-i18n="pain.card1Body">
                             A legislação trabalhista é rigorosa e cheia de prazos. Um único deslize de cálculo ou data no eSocial pode resultar em multas pesadas.
                         </p>
                     </div>
                 </div>
 
-                <!-- Problema 2 -->
                 <div class="bg-white p-8 rounded-xl border border-neutral-border shadow-sm flex flex-col justify-between hover:shadow-md transition-all duration-300 group fade-in">
                     <div class="space-y-4">
                         <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center group-hover:bg-orange-100 transition-colors">
-                            <!-- Calculadora confusa / erro SVG -->
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-navy">Cálculos complexos</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed">
+                        <h3 class="text-xl font-bold text-navy" data-i18n="pain.card2Title">Cálculos complexos</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed" data-i18n="pain.card2Body">
                             Proporcional de VT, adiantamento, abono pecuniário de férias, 1ª parcela de 13º. Fazer contas na calculadora manual gera insegurança de errar.
                         </p>
                     </div>
                 </div>
 
-                <!-- Problema 3 -->
                 <div class="bg-white p-8 rounded-xl border border-neutral-border shadow-sm flex flex-col justify-between hover:shadow-md transition-all duration-300 group fade-in">
                     <div class="space-y-4">
                         <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center group-hover:bg-amber-100 transition-colors">
-                            <!-- Calendário correndo contra o tempo SVG -->
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-navy">Escravidão do calendário</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed">
+                        <h3 class="text-xl font-bold text-navy" data-i18n="pain.card3Title">Escravidão do calendário</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed" data-i18n="pain.card3Body">
                             Todo final e início de mês vira uma maratona para compilar o ponto, recolher o DAE do eSocial até o vencimento e pagar salários e benefícios corretos.
                         </p>
                     </div>
                 </div>
 
-                <!-- Problema 4 -->
                 <div class="bg-white p-8 rounded-xl border border-neutral-border shadow-sm flex flex-col justify-between hover:shadow-md transition-all duration-300 group fade-in">
                     <div class="space-y-4">
                         <div class="w-12 h-12 rounded-xl bg-blue-50 text-brandAccent flex items-center justify-center group-hover:bg-blue-100 transition-colors">
-                            <!-- Preço absurdo de assessoria SVG -->
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-navy">Refém de contabilidade</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed">
+                        <h3 class="text-xl font-bold text-navy" data-i18n="pain.card4Title">Refém de contabilidade</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed" data-i18n="pain.card4Body">
                             Pagar centenas de reais por mês para um escritório de contabilidade convencional apenas para gerar um boletador é caro e burocrático.
                         </p>
                     </div>
@@ -496,108 +512,96 @@
     <section class="py-20 md:py-28 bg-white border-b border-neutral-border" id="funcionalidades">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-20 space-y-4 fade-in">
-                <span class="text-sm font-bold uppercase tracking-widest text-brandAccent">Nossas soluções</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy">
+                <span class="text-sm font-bold uppercase tracking-widest text-brandAccent" data-i18n="feat.eyebrow">Nossas soluções</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy" data-i18n="feat.title">
                     Tudo o que você precisa para gerenciar sua casa, de ponta a ponta.
                 </h2>
-                <p class="text-neutral-secondary max-w-xl mx-auto">
+                <p class="text-neutral-secondary max-w-xl mx-auto" data-i18n="feat.subtitle">
                     Automatizamos todos os fluxos e obrigações para que você curta seu lar com tranquilidade e harmonia.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Diferencial 1 -->
+
                 <div class="p-8 rounded-xl border border-neutral-border hover:border-brandAccent/20 hover:shadow-lg transition-all duration-300 flex flex-col justify-between class-card-func bg-[#fbf9fb] scroll-mt-24 fade-in">
                     <div class="space-y-4">
                         <div class="w-12 h-12 rounded-xl bg-brandAccent text-white flex items-center justify-center shadow-md">
-                            <!-- Folha automática SVG -->
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-navy">Folha de pagamento 100% automática</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed">
+                        <h3 class="text-xl font-bold text-navy" data-i18n="feat.card1Title">Folha de pagamento 100% automática</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed" data-i18n="feat.card1Body">
                             Cálculo exato de salários, horas extras, adicionais e descontos. A folha se autopreenche todos os meses com os dados informados.
                         </p>
                     </div>
                 </div>
 
-                <!-- Diferencial 2 -->
                 <div class="p-8 rounded-xl border border-neutral-border hover:border-brandAccent/20 hover:shadow-lg transition-all duration-300 flex flex-col justify-between class-card-func bg-[#fbf9fb] fade-in">
                     <div class="space-y-4">
                         <div class="w-12 h-12 rounded-xl bg-brandAccent text-white flex items-center justify-center shadow-md">
-                            <!-- Alerta DAE eSocial SVG -->
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-navy">Guia DAE do eSocial sem esforço</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed">
+                        <h3 class="text-xl font-bold text-navy" data-i18n="feat.card2Title">Guia DAE do eSocial sem esforço</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed" data-i18n="feat.card2Body">
                             O eSocial integrado. O Domie compila tudo no eSocial e avisa antes do vencimento no dia 20. <strong class="text-navy">Nunca mais perca o prazo do DAE.</strong>
                         </p>
                     </div>
                 </div>
 
-                <!-- Diferencial 3 -->
                 <div class="p-8 rounded-xl border border-neutral-border hover:border-brandAccent/20 hover:shadow-lg transition-all duration-300 flex flex-col justify-between class-card-func bg-[#fbf9fb] fade-in">
                     <div class="space-y-4">
                         <div class="w-12 h-12 rounded-xl bg-brandAccent text-white flex items-center justify-center shadow-md">
-                            <!-- Férias CLT SVG -->
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-navy">Férias seguras sem complicação</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed">
+                        <h3 class="text-xl font-bold text-navy" data-i18n="feat.card3Title">Férias seguras sem complicação</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed" data-i18n="feat.card3Body">
                             Cálculo automático de férias conforme as diretrizes CLT, incluindo processamento de abono pecuniário (venda de dias) e adiantamento do 13º.
                         </p>
                     </div>
                 </div>
 
-                <!-- Diferencial 4 -->
                 <div class="p-8 rounded-xl border border-neutral-border hover:border-brandAccent/20 hover:shadow-lg transition-all duration-300 flex flex-col justify-between class-card-func bg-[#fbf9fb] fade-in">
                     <div class="space-y-4">
                         <div class="w-12 h-12 rounded-xl bg-brandAccent text-white flex items-center justify-center shadow-md">
-                            <!-- 13º salário SVG -->
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-navy">Provisão e pagamento do 13º</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed">
+                        <h3 class="text-xl font-bold text-navy" data-i18n="feat.card4Title">Provisão e pagamento do 13º</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed" data-i18n="feat.card4Body">
                             Gere e envie a 1ª parcela (até 30/11) e a 2ª parcela (até 20/12) com os devidos descontos do DAE eSocial de maneira totalmente automatizada.
                         </p>
                     </div>
                 </div>
 
-                <!-- Diferencial 5 -->
                 <div class="p-8 rounded-xl border border-neutral-border hover:border-brandAccent/20 hover:shadow-lg transition-all duration-300 flex flex-col justify-between class-card-func bg-[#fbf9fb] fade-in">
                     <div class="space-y-4">
                         <div class="w-12 h-12 rounded-xl bg-brandAccent text-white flex items-center justify-center shadow-md">
-                            <!-- VT SVG -->
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-navy">Vale-Transporte sob controle</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed">
+                        <h3 class="text-xl font-bold text-navy" data-i18n="feat.card5Title">Vale-Transporte sob controle</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed" data-i18n="feat.card5Body">
                             Cálculo mensal automático da cota necessária com desconto de até 6% do salário base garantido por lei. Sem papelada, sem erro.
                         </p>
                     </div>
                 </div>
 
-                <!-- Diferencial 6 -->
                 <div class="p-8 rounded-xl border border-neutral-border hover:border-brandAccent/20 hover:shadow-lg transition-all duration-300 flex flex-col justify-between class-card-func bg-[#fbf9fb] fade-in">
                     <div class="space-y-4">
                         <div class="w-12 h-12 rounded-xl bg-brandAccent text-white flex items-center justify-center shadow-md">
-                            <!-- Ponto e Horas SVG -->
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-bold text-navy">Folha de ponto e banco de horas</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed">
+                        <h3 class="text-xl font-bold text-navy" data-i18n="feat.card6Title">Folha de ponto e banco de horas</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed" data-i18n="feat.card6Body">
                             Registro de ponto seguro, resumos diários e mensais, cálculo inteligente de adicionais noturnos, feriados, ausências e horas extras.
                         </p>
                     </div>
@@ -605,15 +609,13 @@
 
             </div>
 
-            <!-- Dashboard feature highlight inline frame -->
             <div class="mt-16 bg-navy rounded-2xl p-8 md:p-12 text-white relative overflow-hidden shadow-xl fade-in">
-                <!-- Decorative element -->
                 <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-blue-800/20 blur-3xl pointer-events-none"></div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-7 space-y-6">
-                        <span class="text-xs font-bold text-gold-light uppercase tracking-wider bg-white/10 px-3 py-1 rounded-full">Painel Exclusivo</span>
-                        <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Dashboard Centralizado do Empregador</h3>
-                        <p class="text-neutral-border leading-relaxed">
+                        <span class="text-xs font-bold text-gold-light uppercase tracking-wider bg-white/10 px-3 py-1 rounded-full" data-i18n="dashboardHighlight.badge">Painel Exclusivo</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="dashboardHighlight.title">Dashboard Centralizado do Empregador</h3>
+                        <p class="text-neutral-border leading-relaxed" data-i18n="dashboardHighlight.body">
                             Tenha uma visão abrangente do seu domicílio e funcionário. Verifique de relance o andamento da folha, controle de férias a vencer, alertas do eSocial e controle de ponto em tempo real. Tudo em uma interface limpa, calorosa e intuitiva.
                         </p>
                         <div class="flex items-center gap-4 text-sm font-semibold text-gold-light">
@@ -627,29 +629,28 @@
                                 <svg class="w-4 h-4 text-gold-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                                 </svg>
-                                Atualizado em tempo real
+                                <span data-i18n="dashboardHighlight.trust2">Atualizado em tempo real</span>
                             </span>
                         </div>
                     </div>
                     <div class="lg:col-span-5 flex justify-center">
-                        <!-- Custom dashboard widget mock in SVG / CSS -->
                         <div class="bg-white/5 border border-white/10 rounded-xl p-5 w-full max-w-sm space-y-4">
                             <div class="flex items-center justify-between border-b border-white/10 pb-2">
-                                <span class="text-xs font-bold text-neutral-border">Resumo Geral da Casa</span>
-                                <span class="text-[10px] bg-emerald-500/20 text-emerald-300 font-mono font-bold px-2 py-0.5 rounded-full">Legalizado</span>
+                                <span class="text-xs font-bold text-neutral-border" data-i18n="widget.summaryLabel">Resumo Geral da Casa</span>
+                                <span class="text-[10px] bg-emerald-500/20 text-emerald-300 font-mono font-bold px-2 py-0.5 rounded-full" data-i18n="widget.legalizedBadge">Legalizado</span>
                             </div>
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="bg-white/5 rounded-lg p-3 border border-white/10">
-                                    <span class="block text-[10px] text-neutral-border uppercase">eSocial competência</span>
-                                    <span class="block text-sm font-extrabold text-white mt-1 font-sans">Junho 2026</span>
+                                    <span class="block text-[10px] text-neutral-border uppercase" data-i18n="widget.esocialCompetencyLabel">eSocial competência</span>
+                                    <span class="block text-sm font-extrabold text-white mt-1 font-sans" data-i18n="widget.esocialCompetencyValue">Junho 2026</span>
                                 </div>
                                 <div class="bg-white/5 rounded-lg p-3 border border-white/10">
-                                    <span class="block text-[10px] text-neutral-border uppercase">Férias em</span>
-                                    <span class="block text-sm font-extrabold text-[#fed488] mt-1 font-mono">180 dias</span>
+                                    <span class="block text-[10px] text-neutral-border uppercase" data-i18n="widget.vacationLabel">Férias em</span>
+                                    <span class="block text-sm font-extrabold text-[#fed488] mt-1 font-mono" data-i18n="widget.vacationValue">180 dias</span>
                                 </div>
                             </div>
                             <div class="bg-white/5 p-3 rounded-lg border border-white/10 flex items-center justify-between text-xs">
-                                <span class="text-neutral-border">Vencimento Guia DAE</span>
+                                <span class="text-neutral-border" data-i18n="widget.daeDueLabel">Vencimento Guia DAE</span>
                                 <span class="font-mono font-bold text-[#fed488] bg-navy-light px-2 py-0.5 rounded border border-[#e9c176]/30">20/07/2026</span>
                             </div>
                         </div>
@@ -664,57 +665,52 @@
     <section class="py-20 md:py-28 bg-[#fbf9fb] border-b border-neutral-border" id="como-funciona">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-20 space-y-4 fade-in">
-                <span class="text-sm font-bold uppercase tracking-widest text-[#44474d]">Simplicidade absurda</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy">
+                <span class="text-sm font-bold uppercase tracking-widest text-[#44474d]" data-i18n="how.eyebrow">Simplicidade absurda</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy" data-i18n="how.title">
                     Veja como é simples estar 100% legalizado
                 </h2>
-                <p class="text-neutral-secondary">
+                <p class="text-neutral-secondary" data-i18n="how.subtitle">
                     Criamos o fluxo perfeito de 3 passos para que você gaste apenas 5 minutos por mês no gerenciador.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 relative">
-                <!-- Connecting Line Desktop -->
                 <div class="hidden lg:block absolute top-1/2 left-[15%] right-[15%] h-0.5 bg-neutral-border -translate-y-20 -z-0"></div>
 
-                <!-- Passo 1 -->
                 <div class="text-center space-y-6 z-10 bg-[#fbf9fb] px-4 fade-in">
                     <div class="w-16 h-16 rounded-full bg-navy text-white text-xl font-bold flex items-center justify-center mx-auto shadow-lg relative border-4 border-[#fbf9fb]">
                         1
-                        <!-- Decorative shadow dot -->
                         <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-gold-light rounded-full border-2 border-navy"></span>
                     </div>
                     <div class="space-y-2">
-                        <h3 class="text-xl font-extrabold text-navy">1. Cadastre seu funcionário</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed max-w-xs mx-auto">
+                        <h3 class="text-xl font-extrabold text-navy" data-i18n="how.step1Title">1. Cadastre seu funcionário</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed max-w-xs mx-auto" data-i18n="how.step1Body">
                             Basta informar os dados básicos de contratação, salário e benefícios do seu trabalhador. Configuramos tudo em minutos.
                         </p>
                     </div>
                 </div>
 
-                <!-- Passo 2 -->
                 <div class="text-center space-y-6 z-10 bg-[#fbf9fb] px-4 fade-in">
                     <div class="w-16 h-16 rounded-full bg-navy text-white text-xl font-bold flex items-center justify-center mx-auto shadow-lg relative border-4 border-[#fbf9fb]">
                         2
                         <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-gold-light rounded-full border-2 border-navy"></span>
                     </div>
                     <div class="space-y-2">
-                        <h3 class="text-xl font-extrabold text-navy">2. O Domie calcula tudo</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed max-w-xs mx-auto">
+                        <h3 class="text-xl font-extrabold text-navy" data-i18n="how.step2Title">2. O Domie calcula tudo</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed max-w-xs mx-auto" data-i18n="how.step2Body">
                             Nossos algoritmos processam a folha mensal, benefícios, adicionais e as obrigações do eSocial de forma totalmente confiável.
                         </p>
                     </div>
                 </div>
 
-                <!-- Passo 3 -->
                 <div class="text-center space-y-6 z-10 bg-[#fbf9fb] px-4 fade-in">
                     <div class="w-16 h-16 rounded-full bg-gold-gradient text-navy text-xl font-bold flex items-center justify-center mx-auto shadow-lg relative border-4 border-[#fbf9fb]">
                         3
                         <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-navy rounded-full border-2 border-gold-dark"></span>
                     </div>
                     <div class="space-y-2">
-                        <h3 class="text-xl font-extrabold text-navy">3. Você paga em dia, sem erro</h3>
-                        <p class="text-sm text-neutral-secondary leading-relaxed max-w-xs mx-auto">
+                        <h3 class="text-xl font-extrabold text-navy" data-i18n="how.step3Title">3. Você paga em dia, sem erro</h3>
+                        <p class="text-sm text-neutral-secondary leading-relaxed max-w-xs mx-auto" data-i18n="how.step3Body">
                             Você recebe o boleto único do eSocial (DAE) pronto, os recibos e comprovantes para repassar para o colaborador. Zero atrasos.
                         </p>
                     </div>
@@ -725,7 +721,6 @@
 
     <!-- SECTION CONFIANÇA (6) -->
     <section class="py-16 bg-navy text-white relative overflow-hidden" id="confianca">
-        <!-- background noise pattern sutil -->
         <div class="absolute inset-0 bg-white/[0.02] mix-blend-overlay"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -734,34 +729,29 @@
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                         </svg>
-                        Segurança e Conformidade Institucional
+                        <span data-i18n="trust.badge">Segurança e Conformidade Institucional</span>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Segurança jurídica para você e sua família</h2>
-                    <p class="text-neutral-border text-sm sm:text-md leading-relaxed max-w-3xl">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="trust.title">Segurança jurídica para você e sua família</h2>
+                    <p class="text-neutral-border text-sm sm:text-md leading-relaxed max-w-3xl" data-i18n="trust.body">
                         O Domie opera em estrito cumprimento da <strong>Legislação Trabalhista Brasileira (Lei Complementar 150)</strong>, do sistema oficial do <strong>eSocial Doméstico</strong> e em conformidade rigorosa com a <strong>LGPD (Lei Geral de Proteção de Dados)</strong>. Seus dados estão sob criptografia de nível governamental bancário.
                     </p>
                 </div>
-                <!-- Login options mock -->
                 <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-4 justify-center">
                     <div class="bg-white/5 border border-white/10 p-5 rounded-xl space-y-3.5 w-full">
-                        <p class="text-xs font-bold text-neutral-border uppercase tracking-widest text-center">Login Seguro Integrado</p>
-                        
-                        <!-- Google -->
+                        <p class="text-xs font-bold text-neutral-border uppercase tracking-widest text-center" data-i18n="trust.loginLabel">Login Seguro Integrado</p>
+
                         <div class="flex items-center justify-center gap-3 w-full py-2.5 rounded-lg bg-white text-navy font-bold text-sm shadow cursor-pointer hover:bg-slate-50 active:scale-[0.98] transition-all">
-                            <!-- Google icon vector simplified -->
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M12.24 10.285V13.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.866-3.577-7.866-8s3.536-8 7.866-8c2.46 0 4.105 1.025 5.047 1.926l2.427-2.334C17.955 2.192 15.34 1 12.24 1 6.033 1 1 6.033 1 12.24s5.033 11.24 11.24 11.24c6.478 0 10.793-4.537 10.793-10.986 0-.742-.08-1.304-.176-1.854H12.24z"/>
                             </svg>
-                            Acesse com Google
+                            <span data-i18n="trust.googleBtn">Acesse com Google</span>
                         </div>
 
-                        <!-- Apple -->
                         <div class="flex items-center justify-center gap-3 w-full py-2.5 rounded-lg bg-[#1b1b1e] text-white border border-white/20 font-bold text-sm shadow cursor-pointer hover:bg-black active:scale-[0.98] transition-all">
-                            <!-- Apple icon vector -->
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.15.65-2.87 1.49-.62.72-1.16 1.87-1.01 2.97 1.1.08 2.18-.57 2.89-1.4"/>
                             </svg>
-                            Acesse com Apple
+                            <span data-i18n="trust.appleBtn">Acesse com Apple</span>
                         </div>
                     </div>
                 </div>
@@ -773,25 +763,23 @@
     <section class="py-20 md:py-28 bg-[#fbf9fb]" id="precos">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-4 fade-in">
-                <span class="text-sm font-bold uppercase tracking-widest text-brandAccent">Preço transparente</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy">
+                <span class="text-sm font-bold uppercase tracking-widest text-brandAccent" data-i18n="pricing.eyebrow">Preço transparente</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy" data-i18n="pricing.title">
                     Planos simples, sem taxas ocultas
                 </h2>
-                <p class="text-neutral-secondary">
+                <p class="text-neutral-secondary" data-i18n="pricing.subtitle">
                     Escolha de acordo com o seu momento. Ative e mude de plano quando quiser.
                 </p>
 
-                <!-- Toggle billing -->
                 <div class="inline-flex items-center justify-center gap-4 bg-white p-1.5 rounded-full border border-neutral-border shadow-sm mt-6">
-                    <span class="text-sm font-semibold text-neutral-secondary" id="billing-text-monthly">Mensal</span>
-                    <!-- Switch Toggle wrapper -->
+                    <span class="text-sm font-semibold text-neutral-secondary" id="billing-text-monthly" data-i18n="pricing.monthlyLabel">Mensal</span>
                     <label class="relative inline-flex items-center cursor-pointer select-none">
                         <input type="checkbox" id="billing-toggle" class="sr-only peer">
                         <div class="w-11 h-6 bg-navy peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-gold-light after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-navy"></div>
                     </label>
                     <span class="text-sm font-semibold text-neutral-secondary flex items-center gap-1.5">
-                        Anual
-                        <span class="text-[10px] uppercase font-bold text-brandAccent bg-blue-100 px-2 py-0.5 rounded-full" id="discount-badge">2 meses grátis</span>
+                        <span data-i18n="pricing.annualLabel">Anual</span>
+                        <span class="text-[10px] uppercase font-bold text-brandAccent bg-blue-100 px-2 py-0.5 rounded-full" id="discount-badge" data-i18n="pricing.discountBadge">2 meses grátis</span>
                     </span>
                 </div>
             </div>
@@ -801,61 +789,58 @@
                 <div class="bg-white rounded-xl border border-neutral-border p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300 fade-in">
                     <div class="space-y-6">
                         <div>
-                            <p class="text-sm font-bold uppercase tracking-widest text-[#44474d]">Gratuito</p>
-                            <h3 class="text-xl font-extrabold text-navy mt-1">Para começar</h3>
-                            <p class="text-xs text-[#44474d] mt-2">Suporte inicial e testes primários sem compromisso.</p>
+                            <p class="text-sm font-bold uppercase tracking-widest text-[#44474d]" data-i18n="free.eyebrow">Gratuito</p>
+                            <h3 class="text-xl font-extrabold text-navy mt-1" data-i18n="free.title">Para começar</h3>
+                            <p class="text-xs text-[#44474d] mt-2" data-i18n="free.desc">Suporte inicial e testes primários sem compromisso.</p>
                         </div>
                         <div class="py-4 border-t border-b border-neutral-border flex items-baseline">
-                            <!-- Monetary Value formatted in JetBrains Mono OBRIGATORIO -->
                             <span class="text-4xl font-extrabold tracking-tight text-navy font-mono">R$ 0</span>
-                            <span class="text-sm font-semibold text-[#44474d] ml-1">/eterno</span>
+                            <span class="text-sm font-semibold text-[#44474d] ml-1" data-i18n="free.perLabel">/eterno</span>
                         </div>
                         <ul class="space-y-3.5 text-sm text-[#44474d]" role="list">
                             <li class="flex items-center gap-2.5">
                                 <svg class="w-4 h-4 text-emerald-600 pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                                 </svg>
-                                1 funcionário elegível ativo
+                                <span data-i18n="free.feature1">1 funcionário elegível ativo</span>
                             </li>
                             <li class="flex items-center gap-2.5">
                                 <svg class="w-4 h-4 text-emerald-600 pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                                 </svg>
-                                Geração manual de recibo básico
+                                <span data-i18n="free.feature2">Geração manual de recibo básico</span>
                             </li>
                             <li class="flex items-center gap-2.5">
                                 <svg class="w-4 h-4 text-emerald-600 pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                                 </svg>
-                                Resumos de ponto no aplicativo
+                                <span data-i18n="free.feature3">Resumos de ponto no aplicativo</span>
                             </li>
                             <li class="flex flex-col text-xs text-neutral-secondary pl-6.5">
-                                <span class="line-through">Sem automação DAE eSocial</span>
-                                <span class="line-through">Sem cálculos automáticos de CLT complexos</span>
+                                <span class="line-through" data-i18n="free.disabled1">Sem automação DAE eSocial</span>
+                                <span class="line-through" data-i18n="free.disabled2">Sem cálculos automáticos de CLT complexos</span>
                             </li>
                         </ul>
                     </div>
                     <div class="mt-8">
-                        <a href="#precos" class="block w-full py-3.5 rounded-full border border-neutral-border text-navy font-bold text-center hover:bg-slate-50 transition-colors">
+                        <a href="#precos" class="block w-full py-3.5 rounded-full border border-neutral-border text-navy font-bold text-center hover:bg-slate-50 transition-colors" data-i18n="free.cta">
                             Criar conta grátis
                         </a>
                     </div>
                 </div>
 
-                <!-- Plano 2: Premium (Destaque Dourado) -->
+                <!-- Plano 2: Premium -->
                 <div class="relative bg-white rounded-xl border-2 border-gold-dark p-8 flex flex-col justify-between shadow-lg fade-in">
-                    <!-- Selo popular -->
-                    <span class="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-gold-gradient text-navy text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md z-10">
+                    <span class="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-gold-gradient text-navy text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-md z-10" data-i18n="plus.badge">
                         Mais popular
                     </span>
                     <div class="space-y-6">
                         <div>
                             <p class="text-sm font-bold uppercase tracking-widest text-brandAccent">Domie Plus</p>
-                            <h3 class="text-xl font-extrabold text-navy mt-1">Gestão Completa</h3>
-                            <p class="text-xs text-[#44474d] mt-2">A tranquilidade completa para o seu domicílio e eSocial.</p>
+                            <h3 class="text-xl font-extrabold text-navy mt-1" data-i18n="plus.title">Gestão Completa</h3>
+                            <p class="text-xs text-[#44474d] mt-2" data-i18n="plus.desc">A tranquilidade completa para o seu domicílio e eSocial.</p>
                         </div>
                         <div class="py-4 border-t border-b border-gold-light/40 flex items-baseline">
-                            <!-- Monetary Value formatted in JetBrains Mono OBRIGATORIO -->
                             <span class="text-4xl font-extrabold tracking-tight text-navy font-mono" id="price-plus">R$ 14,90</span>
                             <span class="text-sm font-semibold text-[#44474d] ml-1" id="period-plus">/mês</span>
                         </div>
@@ -864,50 +849,49 @@
                                 <svg class="w-4 h-4 text-emerald-600 pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                                 </svg>
-                                <strong>Folha de pagamento CLT automática</strong>
+                                <strong data-i18n="plus.feature1">Folha de pagamento CLT automática</strong>
                             </li>
                             <li class="flex items-center gap-2.5">
                                 <svg class="w-4 h-4 text-emerald-600 pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                                 </svg>
-                                <strong>DAE do eSocial calculado com alertas</strong>
+                                <strong data-i18n="plus.feature2">DAE do eSocial calculado com alertas</strong>
                             </li>
                             <li class="flex items-center gap-2.5">
                                 <svg class="w-4 h-4 text-emerald-600 pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                                 </svg>
-                                Férias CLT (abono e adiantamentos)
+                                <span data-i18n="plus.feature3">Férias CLT (abono e adiantamentos)</span>
                             </li>
                             <li class="flex items-center gap-2.5">
                                 <svg class="w-4 h-4 text-emerald-600 pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                                 </svg>
-                                13º salário parcelado automático
+                                <span data-i18n="plus.feature4">13º salário parcelado automático</span>
                             </li>
                             <li class="flex items-center gap-2.5">
                                 <svg class="w-4 h-4 text-emerald-600 pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                                 </svg>
-                                Vale-Transporte automatizado
+                                <span data-i18n="plus.feature5">Vale-Transporte automatizado</span>
                             </li>
                             <li class="flex items-center gap-2.5">
                                 <svg class="w-4 h-4 text-emerald-600 pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                                 </svg>
-                                Banco de horas, férias e afastamentos
+                                <span data-i18n="plus.feature6">Banco de horas, férias e afastamentos</span>
                             </li>
                         </ul>
                     </div>
                     <div class="mt-8">
-                        <a href="https://domie.app" class="block w-full py-3.5 rounded-full bg-gold-gradient text-navy font-bold text-center hover:shadow-lg hover:brightness-105 active:scale-[0.98] transition-all">
+                        <a href="https://domie.app" class="block w-full py-3.5 rounded-full bg-gold-gradient text-navy font-bold text-center hover:shadow-lg hover:brightness-105 active:scale-[0.98] transition-all" data-i18n="plus.cta">
                             Começar agora mesmo
                         </a>
                     </div>
                 </div>
             </div>
 
-            <!-- Rodapé do bloco: Preco rodapé -->
-            <p class="text-center text-xs text-neutral-secondary mt-12 font-semibold">
+            <p class="text-center text-xs text-neutral-secondary mt-12 font-semibold" data-i18n="pricing.footnote">
                 Cancele quando quiser, sem taxas ocultas. Suporte prioritário via WhatsApp.
             </p>
         </div>
@@ -917,86 +901,81 @@
     <section class="py-20 md:py-28 bg-white border-b border-neutral-border" id="faq">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16 space-y-4 fade-in">
-                <span class="text-sm font-bold uppercase tracking-widest text-[#44474d]">Central de respostas</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy">
+                <span class="text-sm font-bold uppercase tracking-widest text-[#44474d]" data-i18n="faq.eyebrow">Central de respostas</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy" data-i18n="faq.title">
                     Dúvidas frequentes
                 </h2>
-                <p class="text-neutral-secondary">
+                <p class="text-neutral-secondary" data-i18n="faq.subtitle">
                     Tudo o que você precisa saber sobre o Domie e as responsabilidades domésticas.
                 </p>
             </div>
 
             <div class="space-y-4 font-sans max-w-3xl mx-auto">
-                <!-- FAQ Item 1 -->
                 <div class="faq-item bg-[#fbf9fb] border border-neutral-border rounded-xl transition-all duration-300 hover:border-[#b3b4bc] fade-in transform-gpu">
                     <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none" aria-expanded="false" onclick="toggleFaq(this)">
-                        <span class="text-base sm:text-lg font-bold text-navy pr-4 leading-tight">Preciso de um contador de verdade para gerenciar meu eSocial?</span>
+                        <span class="text-base sm:text-lg font-bold text-navy pr-4 leading-tight" data-i18n="faq.q1">Preciso de um contador de verdade para gerenciar meu eSocial?</span>
                         <svg class="faq-chevron w-5 h-5 text-[#44474d] transition-transform duration-300 shrink-0 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
                     <div class="faq-answer">
-                        <div class="p-6 pt-0 text-sm sm:text-base text-[#44474d] border-t border-dashed border-neutral-border leading-relaxed">
+                        <div class="p-6 pt-0 text-sm sm:text-base text-[#44474d] border-t border-dashed border-neutral-border leading-relaxed" data-i18n="faq.a1">
                             Não. O Domie foi construído exatamente para que você consiga gerenciar o eSocial com segurança sem precisar contratar e pagar contadores. Nosso software se integra ao sistema federal, calcula as obrigações e automatiza cada passo dentro da lei tributária.
                         </div>
                     </div>
                 </div>
 
-                <!-- FAQ Item 2 -->
                 <div class="faq-item bg-[#fbf9fb] border border-neutral-border rounded-xl transition-all duration-300 hover:border-[#b3b4bc] fade-in transform-gpu">
                     <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none" aria-expanded="false" onclick="toggleFaq(this)">
-                        <span class="text-base sm:text-lg font-bold text-navy pr-4 leading-tight">O aplicativo funciona para gerenciar diaristaristas também?</span>
+                        <span class="text-base sm:text-lg font-bold text-navy pr-4 leading-tight" data-i18n="faq.q2">O aplicativo funciona para gerenciar diaristaristas também?</span>
                         <svg class="faq-chevron w-5 h-5 text-[#44474d] transition-transform duration-300 shrink-0 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
                     <div class="faq-answer">
-                        <div class="p-6 pt-0 text-sm sm:text-base text-[#44474d] border-t border-dashed border-neutral-border leading-relaxed">
+                        <div class="p-6 pt-0 text-sm sm:text-base text-[#44474d] border-t border-dashed border-neutral-border leading-relaxed" data-i18n="faq.a2">
                             Diaristas autônomas não possuem vínculo empregatício CLT e, portanto, não precisam de eSocial. No entanto, o Domie possui ferramentas para você marcar as diárias e programar pagamentos para ter total clareza financeira. O foco principal do app é para empregados mensais CLT (domésticas, jardineiros, motoristas, cuidadores).
                         </div>
                     </div>
                 </div>
 
-                <!-- FAQ Item 3 -->
                 <div class="faq-item bg-[#fbf9fb] border border-neutral-border rounded-xl transition-all duration-300 hover:border-[#b3b4bc] fade-in transform-gpu">
                     <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none" aria-expanded="false" onclick="toggleFaq(this)">
-                        <span class="text-base sm:text-lg font-bold text-navy pr-4 leading-tight">E se eu errar o lançamento de algum cálculo ou data?</span>
+                        <span class="text-base sm:text-lg font-bold text-navy pr-4 leading-tight" data-i18n="faq.q3">E se eu errar o lançamento de algum cálculo ou data?</span>
                         <svg class="faq-chevron w-5 h-5 text-[#44474d] transition-transform duration-300 shrink-0 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
                     <div class="faq-answer">
-                        <div class="p-6 pt-0 text-sm sm:text-base text-[#44474d] border-t border-dashed border-neutral-border leading-relaxed">
+                        <div class="p-6 pt-0 text-sm sm:text-base text-[#44474d] border-t border-dashed border-neutral-border leading-relaxed" data-i18n="faq.a3">
                             Fique tranquilo. Nosso sistema confere anomalias nos dados e valida com você antes de enviar os dados finais ao eSocial. Se precisar corrigir algo, basta editar no painel do Domie que nós cuidamos da retificação e recalculo da diferença sem taxas burocráticas adicionais.
                         </div>
                     </div>
                 </div>
 
-                <!-- FAQ Item 4 -->
                 <div class="faq-item bg-[#fbf9fb] border border-neutral-border rounded-xl transition-all duration-300 hover:border-[#b3b4bc] fade-in transform-gpu">
                     <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none" aria-expanded="false" onclick="toggleFaq(this)">
-                        <span class="text-base sm:text-lg font-bold text-navy pr-4 leading-tight">Meus dados pessoais e contratuais estão seguros (Lei LGPD)?</span>
+                        <span class="text-base sm:text-lg font-bold text-navy pr-4 leading-tight" data-i18n="faq.q4">Meus dados pessoais e contratuais estão seguros (Lei LGPD)?</span>
                         <svg class="faq-chevron w-5 h-5 text-[#44474d] transition-transform duration-300 shrink-0 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
                     <div class="faq-answer">
-                        <div class="p-6 pt-0 text-sm sm:text-base text-[#44474d] border-t border-dashed border-neutral-border leading-relaxed">
+                        <div class="p-6 pt-0 text-sm sm:text-base text-[#44474d] border-t border-dashed border-neutral-border leading-relaxed" data-i18n="faq.a4">
                             A segurança é nossa obsessão. Seus dados e as informações de seus funcionários são criptografados de ponta a ponta com certificados de segurança SSL avançados. Operamos rigorosamente de acordo com a LGPD (Lei 13.709/2018). Suas informações nunca são vendidas ou expostas.
                         </div>
                     </div>
                 </div>
 
-                <!-- FAQ Item 5 -->
                 <div class="faq-item bg-[#fbf9fb] border border-neutral-border rounded-xl transition-all duration-300 hover:border-[#b3b4bc] fade-in transform-gpu">
                     <button class="w-full text-left p-6 flex justify-between items-center focus:outline-none" aria-expanded="false" onclick="toggleFaq(this)">
-                        <span class="text-base sm:text-lg font-bold text-navy pr-4 leading-tight">Como o funcionário faz para marcar o ponto no aplicativo?</span>
+                        <span class="text-base sm:text-lg font-bold text-navy pr-4 leading-tight" data-i18n="faq.q5">Como o funcionário faz para marcar o ponto no aplicativo?</span>
                         <svg class="faq-chevron w-5 h-5 text-[#44474d] transition-transform duration-300 shrink-0 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
                     <div class="faq-answer">
-                        <div class="p-6 pt-0 text-sm sm:text-base text-[#44474d] border-t border-dashed border-neutral-border leading-relaxed">
+                        <div class="p-6 pt-0 text-sm sm:text-base text-[#44474d] border-t border-dashed border-neutral-border leading-relaxed" data-i18n="faq.a5">
                             O colaborador recebe um convite SMS ou WhatsApp para acessar o portal simples do colaborador Domie (que não consome quase nenhuma memória no telefone dele). Por lá, ele pode registrar a entrada, intervalos e saídas com coordenadas geográficas de segurança de forma extremamente acessível e simples.
                         </div>
                     </div>
@@ -1007,50 +986,46 @@
 
     <!-- SECTION CTA FINAL (9) -->
     <section class="py-20 md:py-24 bg-navy text-white relative overflow-hidden" id="cta-final">
-        <!-- background dynamic decorative glows -->
         <div class="absolute right-0 bottom-0 w-[400px] h-[400px] rounded-full bg-[#fed488]/10 blur-[130px] pointer-events-none"></div>
         <div class="absolute left-1/10 top-1/10 w-[250px] h-[250px] rounded-full bg-blue-900/40 blur-[90px] pointer-events-none"></div>
 
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-8">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight" data-i18n="ctaFinal.title">
                 Leve organização e paz mental<br>
                 <span class="text-gold-gradient">para o seu lar agora mesmo.</span>
             </h2>
-            <p class="text-neutral-border max-w-xl mx-auto text-base sm:text-lg">
+            <p class="text-neutral-border max-w-xl mx-auto text-base sm:text-lg" data-i18n="ctaFinal.body">
                 Cadastre-se em minutos, configure seu primeiro funcionário e veja no painel como a gestão doméstica inteligente economiza tempo e afasta o medo de multas trabalhistas.
             </p>
 
             <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
-                <a href="#precos" class="px-8 py-4 w-full sm:w-auto rounded-full text-base font-bold bg-gold-gradient text-navy shadow-lg shadow-gold-dark/10 hover:shadow-gold-dark/20 hover:brightness-105 active:scale-95 transition-all text-center">
+                <a href="#precos" class="px-8 py-4 w-full sm:w-auto rounded-full text-base font-bold bg-gold-gradient text-navy shadow-lg shadow-gold-dark/10 hover:shadow-gold-dark/20 hover:brightness-105 active:scale-95 transition-all text-center" data-i18n="ctaFinal.primary">
                     Garantir Domie Plus
                 </a>
-                <a href="#como-funciona" class="px-8 py-4 w-full sm:w-auto rounded-full text-base font-semibold border border-white/20 text-white hover:bg-white/5 active:scale-95 transition-all text-center">
+                <a href="#como-funciona" class="px-8 py-4 w-full sm:w-auto rounded-full text-base font-semibold border border-white/20 text-white hover:bg-white/5 active:scale-95 transition-all text-center" data-i18n="ctaFinal.secondary">
                     Como funciona
                 </a>
             </div>
 
-            <!-- App Store & Google Play SVG Placeholders -->
             <div class="pt-8 space-y-4">
-                <p class="text-xs uppercase font-bold tracking-widest text-[#fed488]/80">Disponível em todas as plataformas</p>
+                <p class="text-xs uppercase font-bold tracking-widest text-[#fed488]/80" data-i18n="ctaFinal.platforms">Disponível em todas as plataformas</p>
                 <div class="flex flex-wrap justify-center gap-4">
-                    <!-- App Store Badge -->
                     <div class="w-36 h-11 bg-black rounded-lg border border-white/20 flex items-center px-3 gap-2 cursor-pointer hover:border-white/40 transition-colors">
                         <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.15.65-2.87 1.49-.62.72-1.16 1.87-1.01 2.97 1.1.08 2.18-.57 2.89-1.4"/>
                         </svg>
                         <div class="text-left leading-none">
-                            <p class="text-[8px] uppercase text-white/60 font-semibold">Baixar na</p>
+                            <p class="text-[8px] uppercase text-white/60 font-semibold" data-i18n="badge.appStoreEyebrow">Baixar na</p>
                             <p class="text-xs font-bold text-white">App Store</p>
                         </div>
                     </div>
 
-                    <!-- Google Play Badge -->
                     <div class="w-36 h-11 bg-black rounded-lg border border-white/20 flex items-center px-3 gap-2 cursor-pointer hover:border-white/40 transition-colors">
                         <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M3 20.285V3.716c0-.447.245-.858.647-1.07.4-.214.89-.196 1.272.046l13.56 8.528c.365.23.585.632.585 1.066s-.22.836-.585 1.066L4.92 21.874c-.198.125-.425.19-.652.19-.214 0-.427-.058-.616-.174-.406-.212-.652-.628-.652-1.075M5.006 4.93v13.568L15.938 12 5.006 4.93z"/>
                         </svg>
                         <div class="text-left leading-none">
-                            <p class="text-[8px] uppercase text-white/60 font-semibold">Disponível no</p>
+                            <p class="text-[8px] uppercase text-white/60 font-semibold" data-i18n="badge.playEyebrow">Disponível no</p>
                             <p class="text-xs font-bold text-white">Google Play</p>
                         </div>
                     </div>
@@ -1063,8 +1038,7 @@
     <footer class="bg-[#010c1c] text-white border-t border-white/10" id="footer" role="contentinfo">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12">
-                
-                <!-- Footer Grid Column 1: Logo & Slogan -->
+
                 <div class="space-y-4">
                     <a href="#" class="flex items-center gap-3 focus:outline-none" aria-label="Domie - voltar ao topo">
                         <div class="w-10 h-10 rounded-lg bg-navy border border-white/20 flex items-center justify-center shadow-inner" style="background-color: #031632;">
@@ -1072,39 +1046,37 @@
                         </div>
                         <span class="text-2xl font-extrabold tracking-tight text-white font-sans">Domie</span>
                     </a>
-                    <p class="text-sm text-neutral-border leading-relaxed font-sans mt-2">
+                    <p class="text-sm text-neutral-border leading-relaxed font-sans mt-2" data-i18n="footer.tagline">
                         Gestão doméstica inteligente. Harmonia e ordem para o seu lar de forma automática e em conformidade estrita com a CLT.
                     </p>
                 </div>
 
-                <!-- Footer Grid Column 2: Recursos -->
                 <div class="space-y-4">
-                    <p class="text-xs uppercase font-bold tracking-widest text-gold-light">Recursos</p>
+                    <p class="text-xs uppercase font-bold tracking-widest text-gold-light" data-i18n="footer.resourcesHeading">Recursos</p>
                     <ul class="space-y-2.5 text-sm text-neutral-border font-medium" role="list">
-                        <li><a href="#funcionalidades" class="hover:text-white transition-colors">Folha de pagamento</a></li>
-                        <li><a href="#funcionalidades" class="hover:text-white transition-colors">Cálculo de Férias CLT</a></li>
-                        <li><a href="#funcionalidades" class="hover:text-white transition-colors">eSocial Doméstico</a></li>
-                        <li><a href="#funcionalidades" class="hover:text-white transition-colors">Ponto Eletrônico</a></li>
+                        <li><a href="#funcionalidades" class="hover:text-white transition-colors" data-i18n="footer.res1">Folha de pagamento</a></li>
+                        <li><a href="#funcionalidades" class="hover:text-white transition-colors" data-i18n="footer.res2">Cálculo de Férias CLT</a></li>
+                        <li><a href="#funcionalidades" class="hover:text-white transition-colors" data-i18n="footer.res3">eSocial Doméstico</a></li>
+                        <li><a href="#funcionalidades" class="hover:text-white transition-colors" data-i18n="footer.res4">Ponto Eletrônico</a></li>
                     </ul>
                 </div>
 
-                <!-- Footer Grid Column 3: Links Úteis -->
                 <div class="space-y-4">
-                    <p class="text-xs uppercase font-bold tracking-widest text-gold-light">Contato & Suporte</p>
+                    <p class="text-xs uppercase font-bold tracking-widest text-gold-light" data-i18n="footer.contactHeading">Contato &amp; Suporte</p>
                     <ul class="space-y-2.5 text-sm text-neutral-border font-medium" role="list">
                         <li><a href="mailto:contato@domie.app" class="hover:text-white transition-colors">contato@domie.app</a></li>
-                        <li><a href="https://domie.app/ajuda" class="hover:text-white transition-colors">Central de Ajuda</a></li>
-                        <li><a href="https://domie.app/termos" class="hover:text-white transition-colors">Termos de Uso</a></li>
-                        <li><a href="https://domie.app/privacy" class="hover:text-white transition-colors">Política de Privacidade</a></li>
+                        <li><a href="https://domie.app/ajuda" class="hover:text-white transition-colors" data-i18n="footer.help">Central de Ajuda</a></li>
+                        <li><a href="https://domie.app/termos" class="hover:text-white transition-colors" data-i18n="footer.terms">Termos de Uso</a></li>
+                        <li><a href="https://domie.app/privacy" class="hover:text-white transition-colors" data-i18n="footer.privacy">Política de Privacidade</a></li>
+                        <li><a href="https://domie.app/delete-account" class="hover:text-white transition-colors" data-i18n="footer.deleteAccount">Excluir Conta</a></li>
                     </ul>
                 </div>
 
-                <!-- Footer Grid Column 4: LGPD / Selo -->
                 <div class="space-y-4">
-                    <p class="text-xs uppercase font-bold tracking-widest text-gold-light">Privacidade de Dados</p>
+                    <p class="text-xs uppercase font-bold tracking-widest text-gold-light" data-i18n="footer.privacyHeading">Privacidade de Dados</p>
                     <div class="border border-white/10 rounded-xl p-4 bg-white/5 space-y-2">
-                        <span class="text-xs bg-emerald-500/10 text-emerald-300 font-bold px-2 py-0.5 rounded border border-emerald-500/30">LGPD Conforme</span>
-                        <p class="text-xs text-neutral-border leading-relaxed font-sans">
+                        <span class="text-xs bg-emerald-500/10 text-emerald-300 font-bold px-2 py-0.5 rounded border border-emerald-500/30" data-i18n="footer.lgpdBadge">LGPD Conforme</span>
+                        <p class="text-xs text-neutral-border leading-relaxed font-sans" data-i18n="footer.lgpdBody">
                             Seus arquivos, dados de funcionários e registros financeiros domésticos são processados em conformidade total com a Lei Geral de Proteção de Dados (Nº 13.709/2018).
                         </p>
                     </div>
@@ -1112,10 +1084,9 @@
 
             </div>
 
-            <!-- Footer final inline copyright and info -->
             <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-neutral-border/60 gap-4">
-                <p>&copy; 2026 Domie · domie.app. Todos os direitos reservados.</p>
-                <p>Feito para empregadores domésticos conscientes no Brasil.</p>
+                <p data-i18n="footer.copyright">&copy; 2026 Domie · domie.app. Todos os direitos reservados.</p>
+                <p data-i18n="footer.madeFor">Feito para empregadores domésticos conscientes no Brasil.</p>
             </div>
         </div>
     </footer>
@@ -1136,7 +1107,6 @@
             menuCloseIcon.classList.toggle('hidden');
         });
 
-        // Close mobile drawer when link clicked
         const mobileLinks = mobileMenu.querySelectorAll('a');
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
@@ -1147,39 +1117,36 @@
             });
         });
 
-        // PRICING TOGGLE MENSAL / ANUAL
+        // PRICING TOGGLE MENSAL / ANUAL (language-aware)
         const billingToggle = document.getElementById('billing-toggle');
         const pricePlusElement = document.getElementById('price-plus');
         const periodPlusElement = document.getElementById('period-plus');
         const billingTextMonthly = document.getElementById('billing-text-monthly');
 
-        billingToggle.addEventListener('change', () => {
+        function updatePricing() {
             if (billingToggle.checked) {
-                // Anual (2 months free, R$ 14.90 * 10 = R$ 149.00 / ano)
                 pricePlusElement.textContent = 'R$ 149,00';
-                periodPlusElement.textContent = '/ano';
+                periodPlusElement.textContent = dict[currentLang]['pricing.perYear'];
                 billingTextMonthly.classList.add('text-neutral-secondary/80');
             } else {
-                // Mensal (R$ 14.90 / mês)
                 pricePlusElement.textContent = 'R$ 14,90';
-                periodPlusElement.textContent = '/mês';
+                periodPlusElement.textContent = dict[currentLang]['pricing.perMonth'];
                 billingTextMonthly.classList.remove('text-neutral-secondary/80');
             }
-        });
+        }
+        billingToggle.addEventListener('change', updatePricing);
 
         // FAQ ACCORDION HANDLER
         function toggleFaq(button) {
             const currentItem = button.closest('.faq-item');
             const isActive = currentItem.classList.contains('active');
-            
-            // Close all items
+
             const allItems = document.querySelectorAll('.faq-item');
             allItems.forEach(item => {
                 item.classList.remove('active');
                 item.querySelector('button').setAttribute('aria-expanded', 'false');
             });
 
-            // If it wasn't active, activate current
             if (!isActive) {
                 currentItem.classList.add('active');
                 button.setAttribute('aria-expanded', 'true');
@@ -1197,7 +1164,6 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
-                    // Stop observing once visible
                     observer.unobserve(entry.target);
                 }
             });
@@ -1224,6 +1190,332 @@
                 headerContainer.classList.remove('h-16');
             }
         });
+
+        // ============ i18n (PT / EN) ============
+        const dict = {
+            pt: {
+                'nav.features': 'Funcionalidades',
+                'nav.howItWorks': 'Como funciona',
+                'nav.pricing': 'Preços',
+                'nav.faq': 'FAQ',
+                'nav.cta': 'Começar agora',
+                'hero.badge': 'Gestão doméstica inteligente',
+                'hero.title': 'Sua casa em ordem,<br>\n<span class="text-gold-gradient">seus direitos seguros.</span>',
+                'hero.subtitle': 'Harmonia e ordem para o seu lar. Deixe a burocracia do eSocial e a folha do seu empregado doméstico CLT no automático. Sem multa, sem complicação e sem taxas ocultas.',
+                'hero.ctaPrimary': 'Começar grátis hoje',
+                'hero.ctaSecondary': 'Conhecer Recursos',
+                'hero.trust1Label': 'Conforme a CLT',
+                'hero.trust2Label': 'Multas de Prazo',
+                'hero.trust3Label': 'Dados Protegidos',
+                'mock.greeting': 'Bom dia, Ricardo',
+                'mock.planActive': 'Domie Plus · Ativo',
+                'mock.planLabel': 'Plano Contratado',
+                'mock.planName': 'Suporte Trabalhista CLT',
+                'mock.freqLabel': 'Frequência',
+                'mock.freqNote': '● Este mês regular',
+                'mock.nextPaymentLabel': 'Próximo Pagto.',
+                'mock.nextPaymentNote': 'eSocial DAE (dia 20)',
+                'mock.employeesHeading': 'Meus Funcionários',
+                'mock.addBtn': '+ Adicionar',
+                'mock.role1': 'Doméstica CLT',
+                'mock.role2': 'Motorista CLT',
+                'mock.statusActive': 'ATIVO',
+                'mock.statusTimeOk': 'PONTO OK',
+                'mock.statusLate': 'ATRASO',
+                'mock.esocialConnected': 'Conectado ao eSocial',
+                'mock.daeGenerated': 'DAE Gerado',
+                'pain.eyebrow': 'A Dor da Burocracia',
+                'pain.title': 'Gerenciar empregado doméstico no Brasil hoje é estressante.',
+                'pain.card1Title': 'Medo constante de multas',
+                'pain.card1Body': 'A legislação trabalhista é rigorosa e cheia de prazos. Um único deslize de cálculo ou data no eSocial pode resultar em multas pesadas.',
+                'pain.card2Title': 'Cálculos complexos',
+                'pain.card2Body': 'Proporcional de VT, adiantamento, abono pecuniário de férias, 1ª parcela de 13º. Fazer contas na calculadora manual gera insegurança de errar.',
+                'pain.card3Title': 'Escravidão do calendário',
+                'pain.card3Body': 'Todo final e início de mês vira uma maratona para compilar o ponto, recolher o DAE do eSocial até o vencimento e pagar salários e benefícios corretos.',
+                'pain.card4Title': 'Refém de contabilidade',
+                'pain.card4Body': 'Pagar centenas de reais por mês para um escritório de contabilidade convencional apenas para gerar um boletador é caro e burocrático.',
+                'feat.eyebrow': 'Nossas soluções',
+                'feat.title': 'Tudo o que você precisa para gerenciar sua casa, de ponta a ponta.',
+                'feat.subtitle': 'Automatizamos todos os fluxos e obrigações para que você curta seu lar com tranquilidade e harmonia.',
+                'feat.card1Title': 'Folha de pagamento 100% automática',
+                'feat.card1Body': 'Cálculo exato de salários, horas extras, adicionais e descontos. A folha se autopreenche todos os meses com os dados informados.',
+                'feat.card2Title': 'Guia DAE do eSocial sem esforço',
+                'feat.card2Body': 'O eSocial integrado. O Domie compila tudo no eSocial e avisa antes do vencimento no dia 20. <strong class="text-navy">Nunca mais perca o prazo do DAE.</strong>',
+                'feat.card3Title': 'Férias seguras sem complicação',
+                'feat.card3Body': 'Cálculo automático de férias conforme as diretrizes CLT, incluindo processamento de abono pecuniário (venda de dias) e adiantamento do 13º.',
+                'feat.card4Title': 'Provisão e pagamento do 13º',
+                'feat.card4Body': 'Gere e envie a 1ª parcela (até 30/11) e a 2ª parcela (até 20/12) com os devidos descontos do DAE eSocial de maneira totalmente automatizada.',
+                'feat.card5Title': 'Vale-Transporte sob controle',
+                'feat.card5Body': 'Cálculo mensal automático da cota necessária com desconto de até 6% do salário base garantido por lei. Sem papelada, sem erro.',
+                'feat.card6Title': 'Folha de ponto e banco de horas',
+                'feat.card6Body': 'Registro de ponto seguro, resumos diários e mensais, cálculo inteligente de adicionais noturnos, feriados, ausências e horas extras.',
+                'dashboardHighlight.badge': 'Painel Exclusivo',
+                'dashboardHighlight.title': 'Dashboard Centralizado do Empregador',
+                'dashboardHighlight.body': 'Tenha uma visão abrangente do seu domicílio e funcionário. Verifique de relance o andamento da folha, controle de férias a vencer, alertas do eSocial e controle de ponto em tempo real. Tudo em uma interface limpa, calorosa e intuitiva.',
+                'dashboardHighlight.trust2': 'Atualizado em tempo real',
+                'widget.summaryLabel': 'Resumo Geral da Casa',
+                'widget.legalizedBadge': 'Legalizado',
+                'widget.esocialCompetencyLabel': 'eSocial competência',
+                'widget.esocialCompetencyValue': 'Junho 2026',
+                'widget.vacationLabel': 'Férias em',
+                'widget.vacationValue': '180 dias',
+                'widget.daeDueLabel': 'Vencimento Guia DAE',
+                'how.eyebrow': 'Simplicidade absurda',
+                'how.title': 'Veja como é simples estar 100% legalizado',
+                'how.subtitle': 'Criamos o fluxo perfeito de 3 passos para que você gaste apenas 5 minutos por mês no gerenciador.',
+                'how.step1Title': '1. Cadastre seu funcionário',
+                'how.step1Body': 'Basta informar os dados básicos de contratação, salário e benefícios do seu trabalhador. Configuramos tudo em minutos.',
+                'how.step2Title': '2. O Domie calcula tudo',
+                'how.step2Body': 'Nossos algoritmos processam a folha mensal, benefícios, adicionais e as obrigações do eSocial de forma totalmente confiável.',
+                'how.step3Title': '3. Você paga em dia, sem erro',
+                'how.step3Body': 'Você recebe o boleto único do eSocial (DAE) pronto, os recibos e comprovantes para repassar para o colaborador. Zero atrasos.',
+                'trust.badge': 'Segurança e Conformidade Institucional',
+                'trust.title': 'Segurança jurídica para você e sua família',
+                'trust.body': 'O Domie opera em estrito cumprimento da <strong>Legislação Trabalhista Brasileira (Lei Complementar 150)</strong>, do sistema oficial do <strong>eSocial Doméstico</strong> e em conformidade rigorosa com a <strong>LGPD (Lei Geral de Proteção de Dados)</strong>. Seus dados estão sob criptografia de nível governamental bancário.',
+                'trust.loginLabel': 'Login Seguro Integrado',
+                'trust.googleBtn': 'Acesse com Google',
+                'trust.appleBtn': 'Acesse com Apple',
+                'pricing.eyebrow': 'Preço transparente',
+                'pricing.title': 'Planos simples, sem taxas ocultas',
+                'pricing.subtitle': 'Escolha de acordo com o seu momento. Ative e mude de plano quando quiser.',
+                'pricing.monthlyLabel': 'Mensal',
+                'pricing.annualLabel': 'Anual',
+                'pricing.discountBadge': '2 meses grátis',
+                'pricing.perMonth': '/mês',
+                'pricing.perYear': '/ano',
+                'pricing.footnote': 'Cancele quando quiser, sem taxas ocultas. Suporte prioritário via WhatsApp.',
+                'free.eyebrow': 'Gratuito',
+                'free.title': 'Para começar',
+                'free.desc': 'Suporte inicial e testes primários sem compromisso.',
+                'free.perLabel': '/eterno',
+                'free.feature1': '1 funcionário elegível ativo',
+                'free.feature2': 'Geração manual de recibo básico',
+                'free.feature3': 'Resumos de ponto no aplicativo',
+                'free.disabled1': 'Sem automação DAE eSocial',
+                'free.disabled2': 'Sem cálculos automáticos de CLT complexos',
+                'free.cta': 'Criar conta grátis',
+                'plus.badge': 'Mais popular',
+                'plus.title': 'Gestão Completa',
+                'plus.desc': 'A tranquilidade completa para o seu domicílio e eSocial.',
+                'plus.feature1': 'Folha de pagamento CLT automática',
+                'plus.feature2': 'DAE do eSocial calculado com alertas',
+                'plus.feature3': 'Férias CLT (abono e adiantamentos)',
+                'plus.feature4': '13º salário parcelado automático',
+                'plus.feature5': 'Vale-Transporte automatizado',
+                'plus.feature6': 'Banco de horas, férias e afastamentos',
+                'plus.cta': 'Começar agora mesmo',
+                'faq.eyebrow': 'Central de respostas',
+                'faq.title': 'Dúvidas frequentes',
+                'faq.subtitle': 'Tudo o que você precisa saber sobre o Domie e as responsabilidades domésticas.',
+                'faq.q1': 'Preciso de um contador de verdade para gerenciar meu eSocial?',
+                'faq.a1': 'Não. O Domie foi construído exatamente para que você consiga gerenciar o eSocial com segurança sem precisar contratar e pagar contadores. Nosso software se integra ao sistema federal, calcula as obrigações e automatiza cada passo dentro da lei tributária.',
+                'faq.q2': 'O aplicativo funciona para gerenciar diaristaristas também?',
+                'faq.a2': 'Diaristas autônomas não possuem vínculo empregatício CLT e, portanto, não precisam de eSocial. No entanto, o Domie possui ferramentas para você marcar as diárias e programar pagamentos para ter total clareza financeira. O foco principal do app é para empregados mensais CLT (domésticas, jardineiros, motoristas, cuidadores).',
+                'faq.q3': 'E se eu errar o lançamento de algum cálculo ou data?',
+                'faq.a3': 'Fique tranquilo. Nosso sistema confere anomalias nos dados e valida com você antes de enviar os dados finais ao eSocial. Se precisar corrigir algo, basta editar no painel do Domie que nós cuidamos da retificação e recalculo da diferença sem taxas burocráticas adicionais.',
+                'faq.q4': 'Meus dados pessoais e contratuais estão seguros (Lei LGPD)?',
+                'faq.a4': 'A segurança é nossa obsessão. Seus dados e as informações de seus funcionários são criptografados de ponta a ponta com certificados de segurança SSL avançados. Operamos rigorosamente de acordo com a LGPD (Lei 13.709/2018). Suas informações nunca são vendidas ou expostas.',
+                'faq.q5': 'Como o funcionário faz para marcar o ponto no aplicativo?',
+                'faq.a5': 'O colaborador recebe um convite SMS ou WhatsApp para acessar o portal simples do colaborador Domie (que não consome quase nenhuma memória no telefone dele). Por lá, ele pode registrar a entrada, intervalos e saídas com coordenadas geográficas de segurança de forma extremamente acessível e simples.',
+                'ctaFinal.title': 'Leve organização e paz mental<br>\n<span class="text-gold-gradient">para o seu lar agora mesmo.</span>',
+                'ctaFinal.body': 'Cadastre-se em minutos, configure seu primeiro funcionário e veja no painel como a gestão doméstica inteligente economiza tempo e afasta o medo de multas trabalhistas.',
+                'ctaFinal.primary': 'Garantir Domie Plus',
+                'ctaFinal.secondary': 'Como funciona',
+                'ctaFinal.platforms': 'Disponível em todas as plataformas',
+                'badge.appStoreEyebrow': 'Baixar na',
+                'badge.playEyebrow': 'Disponível no',
+                'footer.tagline': 'Gestão doméstica inteligente. Harmonia e ordem para o seu lar de forma automática e em conformidade estrita com a CLT.',
+                'footer.resourcesHeading': 'Recursos',
+                'footer.res1': 'Folha de pagamento',
+                'footer.res2': 'Cálculo de Férias CLT',
+                'footer.res3': 'eSocial Doméstico',
+                'footer.res4': 'Ponto Eletrônico',
+                'footer.contactHeading': 'Contato &amp; Suporte',
+                'footer.help': 'Central de Ajuda',
+                'footer.terms': 'Termos de Uso',
+                'footer.privacy': 'Política de Privacidade',
+                'footer.deleteAccount': 'Excluir Conta',
+                'footer.privacyHeading': 'Privacidade de Dados',
+                'footer.lgpdBadge': 'LGPD Conforme',
+                'footer.lgpdBody': 'Seus arquivos, dados de funcionários e registros financeiros domésticos são processados em conformidade total com a Lei Geral de Proteção de Dados (Nº 13.709/2018).',
+                'footer.copyright': '&copy; 2026 Domie · domie.app. Todos os direitos reservados.',
+                'footer.madeFor': 'Feito para empregadores domésticos conscientes no Brasil.'
+            },
+            en: {
+                'nav.features': 'Features',
+                'nav.howItWorks': 'How it works',
+                'nav.pricing': 'Pricing',
+                'nav.faq': 'FAQ',
+                'nav.cta': 'Get started',
+                'hero.badge': 'Smart household management',
+                'hero.title': 'Your home in order,<br>\n<span class="text-gold-gradient">your rights secured.</span>',
+                'hero.subtitle': 'Harmony and order for your home. Put eSocial red tape and your household worker\'s CLT payroll on autopilot. No fines, no hassle, no hidden fees.',
+                'hero.ctaPrimary': 'Start free today',
+                'hero.ctaSecondary': 'Explore features',
+                'hero.trust1Label': 'CLT Compliant',
+                'hero.trust2Label': 'Deadline Fines',
+                'hero.trust3Label': 'Data Protected',
+                'mock.greeting': 'Good morning, Ricardo',
+                'mock.planActive': 'Domie Plus · Active',
+                'mock.planLabel': 'Current Plan',
+                'mock.planName': 'CLT Labor Support',
+                'mock.freqLabel': 'Attendance',
+                'mock.freqNote': '● On track this month',
+                'mock.nextPaymentLabel': 'Next Payment',
+                'mock.nextPaymentNote': 'eSocial DAE (due on 20th)',
+                'mock.employeesHeading': 'My Employees',
+                'mock.addBtn': '+ Add',
+                'mock.role1': 'Domestic Worker (CLT)',
+                'mock.role2': 'Driver (CLT)',
+                'mock.statusActive': 'ACTIVE',
+                'mock.statusTimeOk': 'TIME OK',
+                'mock.statusLate': 'LATE',
+                'mock.esocialConnected': 'Connected to eSocial',
+                'mock.daeGenerated': 'DAE Generated',
+                'pain.eyebrow': 'The Bureaucracy Pain',
+                'pain.title': 'Managing a household employee in Brazil today is stressful.',
+                'pain.card1Title': 'Constant fear of fines',
+                'pain.card1Body': 'Labor law is strict and full of deadlines. A single calculation or date mistake in eSocial can lead to heavy fines.',
+                'pain.card2Title': 'Complex calculations',
+                'pain.card2Body': 'Prorated transit benefit, advances, vacation cash allowance, first 13th-salary installment. Doing this math by hand creates constant worry about mistakes.',
+                'pain.card3Title': 'Slave to the calendar',
+                'pain.card3Body': 'Every month-end and month-start turns into a marathon of compiling time records, paying the eSocial DAE before it\'s due, and getting salaries and benefits right.',
+                'pain.card4Title': 'Hostage to accounting fees',
+                'pain.card4Body': 'Paying hundreds of reais a month to a traditional accounting firm just to generate a payslip is expensive and bureaucratic.',
+                'feat.eyebrow': 'Our solutions',
+                'feat.title': 'Everything you need to manage your household, end to end.',
+                'feat.subtitle': 'We automate every workflow and obligation so you can enjoy your home with peace of mind and harmony.',
+                'feat.card1Title': '100% automatic payroll',
+                'feat.card1Body': 'Exact calculation of salaries, overtime, allowances and deductions. Payroll fills itself in every month based on the data you provided.',
+                'feat.card2Title': 'Effortless eSocial DAE filing',
+                'feat.card2Body': 'eSocial, fully integrated. Domie compiles everything for eSocial and alerts you before the due date on the 20th. <strong class="text-navy">Never miss the DAE deadline again.</strong>',
+                'feat.card3Title': 'Worry-free vacation management',
+                'feat.card3Body': 'Automatic vacation calculation following CLT guidelines, including cash allowance (selling days) and 13th-salary advance processing.',
+                'feat.card4Title': '13th-salary accrual and payment',
+                'feat.card4Body': 'Generate and send the first installment (by Nov 30) and the second (by Dec 20) with the correct eSocial DAE deductions, fully automated.',
+                'feat.card5Title': 'Transit benefit under control',
+                'feat.card5Body': 'Automatic monthly calculation of the required quota, with the legally guaranteed deduction of up to 6% of base salary. No paperwork, no errors.',
+                'feat.card6Title': 'Timesheet and hour bank',
+                'feat.card6Body': 'Secure time tracking, daily and monthly summaries, and smart calculation of night shifts, holidays, absences and overtime.',
+                'dashboardHighlight.badge': 'Exclusive Dashboard',
+                'dashboardHighlight.title': 'Centralized Employer Dashboard',
+                'dashboardHighlight.body': 'Get a full view of your household and your employee. Check payroll progress, upcoming vacation, eSocial alerts and time tracking at a glance, in real time. All in a clean, warm, intuitive interface.',
+                'dashboardHighlight.trust2': 'Updated in real time',
+                'widget.summaryLabel': 'Household Overview',
+                'widget.legalizedBadge': 'Compliant',
+                'widget.esocialCompetencyLabel': 'eSocial period',
+                'widget.esocialCompetencyValue': 'June 2026',
+                'widget.vacationLabel': 'Vacation in',
+                'widget.vacationValue': '180 days',
+                'widget.daeDueLabel': 'DAE Due Date',
+                'how.eyebrow': 'Ridiculously simple',
+                'how.title': 'See how simple it is to be 100% compliant',
+                'how.subtitle': 'We built the perfect 3-step flow so you spend just 5 minutes a month managing it.',
+                'how.step1Title': '1. Register your employee',
+                'how.step1Body': 'Just provide the basic hiring, salary and benefit details for your worker. We set everything up in minutes.',
+                'how.step2Title': '2. Domie calculates everything',
+                'how.step2Body': 'Our algorithms process monthly payroll, benefits, allowances and eSocial obligations, reliably and automatically.',
+                'how.step3Title': '3. You pay on time, error-free',
+                'how.step3Body': 'You get the single eSocial payment slip (DAE) ready, plus receipts and proofs to hand over to your employee. Zero delays.',
+                'trust.badge': 'Institutional Security & Compliance',
+                'trust.title': 'Legal security for you and your family',
+                'trust.body': 'Domie operates in strict compliance with <strong>Brazilian Labor Law (Complementary Law 150)</strong>, the official <strong>Domestic eSocial</strong> system, and rigorous <strong>LGPD (Brazil\'s General Data Protection Law)</strong> requirements. Your data is protected with bank-grade, government-level encryption.',
+                'trust.loginLabel': 'Secure Built-in Login',
+                'trust.googleBtn': 'Continue with Google',
+                'trust.appleBtn': 'Continue with Apple',
+                'pricing.eyebrow': 'Transparent pricing',
+                'pricing.title': 'Simple plans, no hidden fees',
+                'pricing.subtitle': 'Choose what fits your moment. Activate and switch plans anytime.',
+                'pricing.monthlyLabel': 'Monthly',
+                'pricing.annualLabel': 'Annual',
+                'pricing.discountBadge': '2 months free',
+                'pricing.perMonth': '/month',
+                'pricing.perYear': '/year',
+                'pricing.footnote': 'Cancel anytime, no hidden fees. Priority support via WhatsApp.',
+                'free.eyebrow': 'Free',
+                'free.title': 'To get started',
+                'free.desc': 'Initial support and early testing, no commitment.',
+                'free.perLabel': '/forever',
+                'free.feature1': '1 active eligible employee',
+                'free.feature2': 'Manual generation of basic receipts',
+                'free.feature3': 'Time-tracking summaries in the app',
+                'free.disabled1': 'No eSocial DAE automation',
+                'free.disabled2': 'No automatic complex CLT calculations',
+                'free.cta': 'Create free account',
+                'plus.badge': 'Most popular',
+                'plus.title': 'Complete Management',
+                'plus.desc': 'Complete peace of mind for your household and eSocial.',
+                'plus.feature1': 'Automatic CLT payroll',
+                'plus.feature2': 'eSocial DAE calculated with alerts',
+                'plus.feature3': 'CLT vacation (cash allowance & advances)',
+                'plus.feature4': 'Automatic 13th-salary installments',
+                'plus.feature5': 'Automated transit benefit',
+                'plus.feature6': 'Hour bank, vacation and leave tracking',
+                'plus.cta': 'Get started now',
+                'faq.eyebrow': 'Answer Center',
+                'faq.title': 'Frequently asked questions',
+                'faq.subtitle': 'Everything you need to know about Domie and domestic employer responsibilities.',
+                'faq.q1': 'Do I need a real accountant to manage my eSocial?',
+                'faq.a1': 'No. Domie was built exactly so you can safely manage eSocial without hiring and paying accountants. Our software integrates with the federal system, calculates obligations and automates every step within tax law.',
+                'faq.q2': 'Does the app work for managing day workers (diaristas) too?',
+                'faq.a2': 'Day workers (diaristas) have no CLT employment relationship and therefore don\'t require eSocial. However, Domie has tools to log day-work shifts and schedule payments for full financial clarity. The app\'s main focus is monthly CLT employees (housekeepers, gardeners, drivers, caregivers).',
+                'faq.q3': 'What if I make a mistake entering a calculation or date?',
+                'faq.a3': 'No worries. Our system checks for data anomalies and validates with you before sending final data to eSocial. If you need to fix something, just edit it in the Domie dashboard — we handle the correction and recalculation of the difference with no extra bureaucratic fees.',
+                'faq.q4': 'Are my personal and contractual data safe (LGPD)?',
+                'faq.a4': 'Security is our obsession. Your data and your employees\' information are end-to-end encrypted with advanced SSL security certificates. We operate rigorously in accordance with the LGPD (Law 13,709/2018). Your information is never sold or exposed.',
+                'faq.q5': 'How does the employee clock in through the app?',
+                'faq.a5': 'The employee receives an SMS or WhatsApp invite to access the simple Domie employee portal (which uses almost no storage on their phone). There, they can log clock-in, breaks and clock-out with secure geographic coordinates, in a very accessible and simple way.',
+                'ctaFinal.title': 'Bring organization and peace of mind<br>\n<span class="text-gold-gradient">to your home right now.</span>',
+                'ctaFinal.body': 'Sign up in minutes, set up your first employee and see in the dashboard how smart household management saves time and keeps the fear of labor fines away.',
+                'ctaFinal.primary': 'Get Domie Plus',
+                'ctaFinal.secondary': 'How it works',
+                'ctaFinal.platforms': 'Available on all platforms',
+                'badge.appStoreEyebrow': 'Download on the',
+                'badge.playEyebrow': 'Get it on',
+                'footer.tagline': 'Smart household management. Harmony and order for your home, automatic and in strict compliance with CLT.',
+                'footer.resourcesHeading': 'Resources',
+                'footer.res1': 'Payroll',
+                'footer.res2': 'CLT Vacation Calculation',
+                'footer.res3': 'Domestic eSocial',
+                'footer.res4': 'Time Tracking',
+                'footer.contactHeading': 'Contact &amp; Support',
+                'footer.help': 'Help Center',
+                'footer.terms': 'Terms of Use',
+                'footer.privacy': 'Privacy Policy',
+                'footer.deleteAccount': 'Delete Account',
+                'footer.privacyHeading': 'Data Privacy',
+                'footer.lgpdBadge': 'LGPD Compliant',
+                'footer.lgpdBody': 'Your files, employee data and household financial records are processed in full compliance with Brazil\'s General Data Protection Law (No. 13,709/2018).',
+                'footer.copyright': '&copy; 2026 Domie · domie.app. All rights reserved.',
+                'footer.madeFor': 'Made for conscientious household employers in Brazil.'
+            }
+        };
+
+        let currentLang = 'pt';
+
+        function applyLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[lang][key] !== undefined) {
+                    el.innerHTML = dict[lang][key];
+                }
+            });
+            document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+            });
+            updatePricing();
+            localStorage.setItem('domie-lang', lang);
+        }
+
+        document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+            btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang-btn')));
+        });
+
+        const savedLang = localStorage.getItem('domie-lang');
+        const browserLang = navigator.language && navigator.language.startsWith('pt') ? 'pt' : 'en';
+        applyLang(savedLang || browserLang);
     </script>
 </body>
 </html>
