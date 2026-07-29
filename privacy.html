@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de Privacidade — Domie</title>
+<meta name="description" content="Como o Domie coleta, usa e protege seus dados, em conformidade com a LGPD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7EF;
+    --paper:#FFFFFF;
+    --ink:#2B2A26;
+    --ink-soft:#5B584F;
+    --line:#E7E0D0;
+    --gold:#B8863A;
+    --gold-soft:#F3E8D4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.65;
+  }
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width:760px;
+    margin:0 auto;
+    padding:32px 24px 0;
+  }
+  .brand{
+    font-family:'Source Serif 4',serif;
+    font-weight:600;
+    font-size:20px;
+    color:var(--ink);
+    text-decoration:none;
+  }
+  .lang-toggle{
+    display:flex;
+    border:1px solid var(--line);
+    border-radius:999px;
+    overflow:hidden;
+    font-size:13px;
+  }
+  .lang-toggle button{
+    border:none;
+    background:transparent;
+    padding:6px 14px;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    color:var(--ink-soft);
+  }
+  .lang-toggle button.active{
+    background:var(--gold);
+    color:#fff;
+  }
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:48px 24px 96px;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-size:12px;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:12px;
+  }
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:600;
+    margin:0 0 8px;
+  }
+  .subtitle{
+    color:var(--ink-soft);
+    font-size:15px;
+    margin-bottom:40px;
+  }
+  section{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 32px;
+    margin-bottom:20px;
+  }
+  h2{
+    font-size:18px;
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  h3{
+    font-size:15px;
+    font-weight:600;
+    margin:20px 0 8px;
+  }
+  ul{ padding-left:20px; margin:0 0 12px; }
+  li{ margin-bottom:6px; }
+  p{ margin:0 0 12px; font-size:15px; }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+    margin-top:8px;
+  }
+  th, td{
+    text-align:left;
+    padding:8px 10px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{ color:var(--ink-soft); font-weight:600; }
+  .callout{
+    background:var(--gold-soft);
+    border-radius:12px;
+    padding:16px 20px;
+    font-size:14px;
+    color:#7A5A24;
+    margin-top:8px;
+  }
+  .contact{ font-weight:600; }
+  footer{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 24px 48px;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  a{ color:var(--gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="https://domie.app">Domie</a>
+  <div class="lang-toggle">
+    <button id="btn-pt" class="active" onclick="setLang('pt')">PT</button>
+    <button id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</header>
+
+<main>
+  <div class="eyebrow" data-i18n="eyebrow"></div>
+  <h1 data-i18n="title"></h1>
+  <p class="subtitle" data-i18n="lastUpdated"></p>
+
+  <section>
+    <h2 data-i18n="controllerTitle"></h2>
+    <p data-i18n="controllerBody"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="dataTitle"></h2>
+    <p data-i18n="dataIntro"></p>
+    <table>
+      <tr><th data-i18n="colCategory"></th><th data-i18n="colExample"></th></tr>
+      <tr><td data-i18n="catAccount"></td><td data-i18n="catAccountEx"></td></tr>
+      <tr><td data-i18n="catEmployment"></td><td data-i18n="catEmploymentEx"></td></tr>
+      <tr><td data-i18n="catFinancial"></td><td data-i18n="catFinancialEx"></td></tr>
+      <tr><td data-i18n="catUsage"></td><td data-i18n="catUsageEx"></td></tr>
+      <tr><td data-i18n="catDevice"></td><td data-i18n="catDeviceEx"></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2 data-i18n="purposeTitle"></h2>
+    <ul>
+      <li data-i18n="purpose1"></li>
+      <li data-i18n="purpose2"></li>
+      <li data-i18n="purpose3"></li>
+      <li data-i18n="purpose4"></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-i18n="sharingTitle"></h2>
+    <p data-i18n="sharingIntro"></p>
+    <table>
+      <tr><th data-i18n="colProvider"></th><th data-i18n="colPurpose"></th></tr>
+      <tr><td>Supabase</td><td data-i18n="provSupabase"></td></tr>
+      <tr><td>RevenueCat</td><td data-i18n="provRevenueCat"></td></tr>
+      <tr><td>OneSignal</td><td data-i18n="provOneSignal"></td></tr>
+      <tr><td>PostHog</td><td data-i18n="provPostHog"></td></tr>
+      <tr><td>Microsoft Clarity</td><td data-i18n="provClarity"></td></tr>
+    </table>
+    <p data-i18n="sharingNote"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="retentionTitle"></h2>
+    <p data-i18n="retentionBody"></p>
+    <div class="callout" data-i18n="retentionCallout"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="rightsTitle"></h2>
+    <p data-i18n="rightsIntro"></p>
+    <ul>
+      <li data-i18n="right1"></li>
+      <li data-i18n="right2"></li>
+      <li data-i18n="right3"></li>
+      <li data-i18n="right4"></li>
+      <li data-i18n="right5"></li>
+    </ul>
+    <p data-i18n="rightsContact"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="securityTitle"></h2>
+    <p data-i18n="securityBody"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="changesTitle"></h2>
+    <p data-i18n="changesBody"></p>
+  </section>
+</main>
+
+<footer data-i18n="footer"></footer>
+
+<script>
+  const dict = {
+    pt: {
+      eyebrow: "Domie · Privacidade",
+      title: "Política de Privacidade",
+      lastUpdated: "Última atualização: julho de 2026",
+      controllerTitle: "Quem trata os seus dados",
+      controllerBody: "O Domie é operado como um serviço para gestão de relações de trabalho doméstico (CLT). O controlador dos dados pessoais tratados no aplicativo é a pessoa responsável pelo Domie, contatável em support@domie.app. Esta política se aplica a todos os usuários do app, tanto empregadores quanto empregados domésticos.",
+      dataTitle: "Quais dados coletamos",
+      dataIntro: "Coletamos apenas os dados necessários para o funcionamento do app e cumprimento de obrigações legais trabalhistas:",
+      colCategory: "Categoria",
+      colExample: "Exemplos",
+      catAccount: "Dados de conta",
+      catAccountEx: "Nome, e-mail, foto de perfil (via Google/Apple Sign-In)",
+      catEmployment: "Dados de vínculo empregatício",
+      catEmploymentEx: "CPF, PIS, cargo, salário, jornada, benefícios, dados de eSocial",
+      catFinancial: "Dados financeiros",
+      catFinancialEx: "Histórico de pagamentos, guias DAE, dados de assinatura (Domie Plus)",
+      catUsage: "Dados de uso do app",
+      catUsageEx: "Telas acessadas, eventos de interação, registros de ponto",
+      catDevice: "Dados de dispositivo",
+      catDeviceEx: "Identificador de push notification, modelo/SO do aparelho",
+      purposeTitle: "Para que usamos esses dados",
+      purpose1: "Executar o contrato: gerar folha de pagamento, calcular férias, 13º, FGTS e obrigações do eSocial doméstico",
+      purpose2: "Processar pagamentos e gerenciar sua assinatura Domie Plus",
+      purpose3: "Enviar notificações relevantes (prazos, alertas de eSocial, confirmações)",
+      purpose4: "Melhorar o app com base em métricas de uso agregadas",
+      sharingTitle: "Com quem compartilhamos dados",
+      sharingIntro: "Utilizamos fornecedores especializados para operar o app. Cada um trata apenas os dados necessários à sua função:",
+      colProvider: "Fornecedor",
+      colPurpose: "Finalidade",
+      provSupabase: "Banco de dados, autenticação e armazenamento de arquivos",
+      provRevenueCat: "Gerenciamento de assinaturas e compras",
+      provOneSignal: "Envio de notificações push",
+      provPostHog: "Análise de uso do produto",
+      provClarity: "Análise de sessões para melhoria de experiência",
+      sharingNote: "Não vendemos dados pessoais a terceiros. Alguns desses fornecedores podem processar dados fora do Brasil, sempre sob salvaguardas contratuais compatíveis com a LGPD.",
+      retentionTitle: "Por quanto tempo guardamos seus dados",
+      retentionBody: "Dados de conta e uso são mantidos enquanto sua conta estiver ativa. Após a exclusão da conta, a maior parte dos dados é removida em até 30 dias.",
+      retentionCallout: "Exceção: registros de folha de pagamento, guias DAE e dados enviados ao eSocial são retidos pelo prazo exigido pela legislação trabalhista e tributária brasileira, mesmo após a exclusão da conta, conforme a Lei Complementar 150/2015 e normas fiscais aplicáveis.",
+      rightsTitle: "Seus direitos como titular de dados (LGPD)",
+      rightsIntro: "Nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você tem direito a:",
+      right1: "Confirmar a existência de tratamento de dados e acessar seus dados",
+      right2: "Corrigir dados incompletos, inexatos ou desatualizados",
+      right3: "Solicitar anonimização, bloqueio ou eliminação de dados desnecessários",
+      right4: "Solicitar a portabilidade dos seus dados a outro fornecedor",
+      right5: "Revogar o consentimento e se opor a tratamentos realizados com base nele",
+      rightsContact: "Para exercer qualquer um desses direitos, entre em contato pelo e-mail <span class=\"contact\">support@domie.app</span>.",
+      securityTitle: "Segurança",
+      securityBody: "Seus dados são criptografados em trânsito (TLS) e em repouso. O acesso a dados sensíveis é restrito por controles de permissão (RLS) no nível do banco de dados.",
+      changesTitle: "Alterações nesta política",
+      changesBody: "Podemos atualizar esta política periodicamente. Mudanças significativas serão comunicadas dentro do app.",
+      footer: "© 2026 Domie · domie.app · Contato: support@domie.app"
+    },
+    en: {
+      eyebrow: "Domie · Privacy",
+      title: "Privacy Policy",
+      lastUpdated: "Last updated: July 2026",
+      controllerTitle: "Who processes your data",
+      controllerBody: "Domie is operated as a service for managing Brazilian domestic labor (CLT) relationships. The data controller for personal data processed in the app can be reached at support@domie.app. This policy applies to all app users, both employers and household workers.",
+      dataTitle: "What data we collect",
+      dataIntro: "We only collect data necessary for the app to function and to meet Brazilian labor-law obligations:",
+      colCategory: "Category",
+      colExample: "Examples",
+      catAccount: "Account data",
+      catAccountEx: "Name, email, profile photo (via Google/Apple Sign-In)",
+      catEmployment: "Employment data",
+      catEmploymentEx: "Tax ID (CPF), PIS number, role, salary, schedule, benefits, eSocial data",
+      catFinancial: "Financial data",
+      catFinancialEx: "Payment history, DAE tax filings, subscription data (Domie Plus)",
+      catUsage: "App usage data",
+      catUsageEx: "Screens visited, interaction events, time-tracking records",
+      catDevice: "Device data",
+      catDeviceEx: "Push notification identifier, device model/OS",
+      purposeTitle: "Why we use this data",
+      purpose1: "Perform the contract: generate payroll, calculate vacation, 13th salary, FGTS and domestic eSocial filings",
+      purpose2: "Process payments and manage your Domie Plus subscription",
+      purpose3: "Send relevant notifications (deadlines, eSocial alerts, confirmations)",
+      purpose4: "Improve the app based on aggregated usage metrics",
+      sharingTitle: "Who we share data with",
+      sharingIntro: "We use specialized providers to operate the app. Each one only processes the data required for its function:",
+      colProvider: "Provider",
+      colPurpose: "Purpose",
+      provSupabase: "Database, authentication and file storage",
+      provRevenueCat: "Subscription and purchase management",
+      provOneSignal: "Push notification delivery",
+      provPostHog: "Product usage analytics",
+      provClarity: "Session analytics for experience improvement",
+      sharingNote: "We do not sell personal data to third parties. Some of these providers may process data outside Brazil, always under contractual safeguards compatible with the LGPD.",
+      retentionTitle: "How long we keep your data",
+      retentionBody: "Account and usage data is kept while your account is active. After account deletion, most data is removed within 30 days.",
+      retentionCallout: "Exception: payroll records, DAE tax filings and data submitted to eSocial are retained for the period required by Brazilian labor and tax law, even after account deletion, under Complementary Law 150/2015 and applicable tax rules.",
+      rightsTitle: "Your rights as a data subject (LGPD)",
+      rightsIntro: "Under Brazil's General Data Protection Law (Law No. 13,709/2018), you have the right to:",
+      right1: "Confirm the existence of processing and access your data",
+      right2: "Correct incomplete, inaccurate or outdated data",
+      right3: "Request anonymization, blocking or deletion of unnecessary data",
+      right4: "Request portability of your data to another provider",
+      right5: "Withdraw consent and object to processing based on it",
+      rightsContact: "To exercise any of these rights, contact us at <span class=\"contact\">support@domie.app</span>.",
+      securityTitle: "Security",
+      securityBody: "Your data is encrypted in transit (TLS) and at rest. Access to sensitive data is restricted through database-level permission controls (RLS).",
+      changesTitle: "Changes to this policy",
+      changesBody: "We may update this policy periodically. Significant changes will be communicated within the app.",
+      footer: "© 2026 Domie · domie.app · Contact: support@domie.app"
+    }
+  };
+
+  function setLang(lang){
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.innerHTML = dict[lang][el.getAttribute('data-i18n')];
+    });
+    document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    localStorage.setItem('domie-lang', lang);
+  }
+
+  const saved = localStorage.getItem('domie-lang');
+  const browserLang = navigator.language && navigator.language.startsWith('pt') ? 'pt' : 'en';
+  setLang(saved || browserLang);
+</script>
+
+</body>
+</html>
