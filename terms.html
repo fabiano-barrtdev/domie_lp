@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termos de Uso — Domie</title>
+<meta name="description" content="As regras de uso do aplicativo Domie para empregadores e empregados domesticos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7EF;
+    --paper:#FFFFFF;
+    --ink:#2B2A26;
+    --ink-soft:#5B584F;
+    --line:#E7E0D0;
+    --gold:#B8863A;
+    --gold-soft:#F3E8D4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.65;
+  }
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width:760px;
+    margin:0 auto;
+    padding:32px 24px 0;
+  }
+  .brand{
+    font-family:'Source Serif 4',serif;
+    font-weight:600;
+    font-size:20px;
+    color:var(--ink);
+    text-decoration:none;
+  }
+  .lang-toggle{
+    display:flex;
+    border:1px solid var(--line);
+    border-radius:999px;
+    overflow:hidden;
+    font-size:13px;
+  }
+  .lang-toggle button{
+    border:none;
+    background:transparent;
+    padding:6px 14px;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    color:var(--ink-soft);
+  }
+  .lang-toggle button.active{
+    background:var(--gold);
+    color:#fff;
+  }
+  main{
+    max-width:760px;
+    margin:0 auto;
+    padding:48px 24px 96px;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-size:12px;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:12px;
+  }
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-size:34px;
+    font-weight:600;
+    margin:0 0 8px;
+  }
+  .subtitle{
+    color:var(--ink-soft);
+    font-size:15px;
+    margin-bottom:40px;
+  }
+  section{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 32px;
+    margin-bottom:20px;
+  }
+  h2{
+    font-size:18px;
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  h3{
+    font-size:15px;
+    font-weight:600;
+    margin:20px 0 8px;
+  }
+  ul{ padding-left:20px; margin:0 0 12px; }
+  li{ margin-bottom:6px; }
+  p{ margin:0 0 12px; font-size:15px; }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+    margin-top:8px;
+  }
+  th, td{
+    text-align:left;
+    padding:8px 10px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{ color:var(--ink-soft); font-weight:600; }
+  .callout{
+    background:var(--gold-soft);
+    border-radius:12px;
+    padding:16px 20px;
+    font-size:14px;
+    color:#7A5A24;
+    margin-top:8px;
+  }
+  .contact{ font-weight:600; }
+  footer{
+    max-width:760px;
+    margin:0 auto;
+    padding:0 24px 48px;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  footer a{ color:var(--gold); text-decoration:none; }
+  footer a:hover{ text-decoration:underline; }
+  footer .footer-links{ margin-bottom:8px; }
+  footer .footer-links a:not(:last-child)::after{
+    content:"\00b7";
+    color:var(--line);
+    margin:0 10px;
+  }
+  a{ color:var(--gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="https://domie.app">Domie</a>
+  <div class="lang-toggle">
+    <button id="btn-pt" class="active" onclick="setLang('pt')">PT</button>
+    <button id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</header>
+
+<main>
+  <div class="eyebrow" data-i18n="eyebrow"></div>
+  <h1 data-i18n="title"></h1>
+  <p class="subtitle" data-i18n="lastUpdated"></p>
+
+  <section>
+    <h2 data-i18n="aboutTitle"></h2>
+    <p data-i18n="aboutBody"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="whoTitle"></h2>
+    <ul>
+      <li data-i18n="who1"></li>
+      <li data-i18n="who2"></li>
+      <li data-i18n="who3"></li>
+      <li data-i18n="who4"></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-i18n="employerTitle"></h2>
+    <p data-i18n="employerIntro"></p>
+    <ul>
+      <li data-i18n="employer1"></li>
+      <li data-i18n="employer2"></li>
+      <li data-i18n="employer3"></li>
+      <li data-i18n="employer4"></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-i18n="employeeTitle"></h2>
+    <ul>
+      <li data-i18n="employee1"></li>
+      <li data-i18n="employee2"></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-i18n="subscriptionTitle"></h2>
+    <ul>
+      <li data-i18n="subscription1"></li>
+      <li data-i18n="subscription2"></li>
+      <li data-i18n="subscription3"></li>
+      <li data-i18n="subscription4"></li>
+    </ul>
+    <div class="callout" data-i18n="subscriptionCallout"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="ipTitle"></h2>
+    <p data-i18n="ipBody"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="liabilityTitle"></h2>
+    <p data-i18n="liabilityIntro"></p>
+    <ul>
+      <li data-i18n="liability1"></li>
+      <li data-i18n="liability2"></li>
+    </ul>
+    <div class="callout" data-i18n="liabilityCallout"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="suspensionTitle"></h2>
+    <p data-i18n="suspensionBody"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="changesTitle"></h2>
+    <p data-i18n="changesBody"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="lawTitle"></h2>
+    <p data-i18n="lawBody"></p>
+  </section>
+
+  <section>
+    <h2 data-i18n="contactTitle"></h2>
+    <p data-i18n="contactBody"></p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://domie.app/privacy" data-i18n="footerLinkPrivacy"></a>
+    <a href="https://domie.app">domie.app</a>
+  </div>
+  <span data-i18n="footer"></span>
+</footer>
+
+<script>
+  const dict = {
+    pt: {
+      eyebrow: "Domie \u00b7 Termos",
+      title: "Termos de Uso",
+      lastUpdated: "\u00daltima atualiza\u00e7\u00e3o: julho de 2026",
+      aboutTitle: "Sobre o Domie",
+      aboutBody: "O Domie e um aplicativo que ajuda empregadores domesticos a organizar e cumprir suas obrigacoes trabalhistas com empregados domesticos regidos pela CLT (Lei Complementar 150/2015), incluindo folha de pagamento, guias do eSocial (DAE), ferias, 13o salario, controle de jornada, vale-transporte e calculos de rescisao. O Domie e uma ferramenta de organizacao e apoio \u2014 nao substitui um contador, advogado trabalhista ou consultoria juridica, e nao e responsavel pela veracidade das informacoes inseridas pelo usuario nem pelo cumprimento das obrigacoes legais do empregador perante o eSocial, a Receita Federal, o FGTS ou qualquer outro orgao.",
+      whoTitle: "Quem pode usar o Domie",
+      who1: "Voce deve ter pelo menos 18 anos e capacidade civil plena para criar uma conta como empregador.",
+      who2: "O acesso e feito exclusivamente via Google ou Apple ID \u2014 o Domie nao utiliza login por e-mail e senha.",
+      who3: "Empregados domesticos podem ter acesso a uma area propria de autoatendimento, com visibilidade restrita aos seus proprios dados trabalhistas, mediante convite do empregador.",
+      who4: "Voce e responsavel por manter a seguranca da conta associada ao seu Google ou Apple ID.",
+      employerTitle: "Responsabilidades do empregador",
+      employerIntro: "Ao usar o Domie, voce declara que:",
+      employer1: "As informacoes inseridas (dados do empregado, salario, jornada, admissao, etc.) sao verdadeiras e de sua responsabilidade.",
+      employer2: "Voce e o responsavel legal pelo cumprimento das obrigacoes trabalhistas e fiscais decorrentes do vinculo empregaticio domestico, incluindo o envio de eventos ao eSocial e o pagamento das guias (DAE) nos prazos legais.",
+      employer3: "O Domie apresenta calculos e lembretes como apoio a decisao, mas a conferencia final e o envio de informacoes aos orgaos competentes sao de sua responsabilidade.",
+      employer4: "Voce nao usara o aplicativo para fins ilicitos, fraudulentos ou para burlar direitos trabalhistas do empregado.",
+      employeeTitle: "Responsabilidades do empregado (acesso de autoatendimento)",
+      employee1: "O acesso do empregado e somente aos seus proprios dados trabalhistas (contracheques, ferias, jornada registrada, etc.), fornecidos pelo empregador.",
+      employee2: "O empregado nao e responsavel pela exatidao dos dados inseridos pelo empregador, mas pode reportar divergencias pelos canais de suporte do Domie.",
+      subscriptionTitle: "Domie Plus (assinatura)",
+      subscription1: "Algumas funcionalidades do Domie sao gratuitas; outras exigem uma assinatura paga (Domie Plus).",
+      subscription2: "As assinaturas sao processadas pelas lojas de aplicativos (Google Play / Apple App Store) e sujeitas as politicas de cobranca, renovacao automatica e cancelamento dessas plataformas.",
+      subscription3: "Os precos exibidos no aplicativo sao definidos pela loja correspondente e podem variar por regiao.",
+      subscription4: "O cancelamento pode ser feito a qualquer momento diretamente na loja de aplicativos; o acesso aos recursos Plus permanece ativo ate o fim do periodo ja pago.",
+      subscriptionCallout: "O cancelamento ou a expiracao da assinatura nao remove nem bloqueia o acesso aos seus registros trabalhistas ja existentes \u2014 apenas restringe o acesso a funcionalidades avancadas, garantindo que voce nunca perca acesso a dados que podem ser exigidos por fiscalizacao trabalhista.",
+      ipTitle: "Propriedade intelectual",
+      ipBody: "O aplicativo, sua marca, design, textos e codigo sao de propriedade do Domie e protegidos por leis de propriedade intelectual. Voce recebe uma licenca limitada, pessoal e nao transferivel para uso do aplicativo conforme estes Termos.",
+      liabilityTitle: "Limitacao de responsabilidade",
+      liabilityIntro: "Na maxima extensao permitida pela lei brasileira:",
+      liability1: "O Domie nao garante que os calculos fiscais e trabalhistas estarao livres de erros decorrentes de mudancas legislativas nao refletidas a tempo no aplicativo.",
+      liability2: "O Domie nao se responsabiliza por multas, autuacoes ou prejuizos decorrentes de dados incorretos inseridos pelo usuario, descumprimento de prazos, indisponibilidade de sistemas de terceiros (como o eSocial/gov.br) ou uso indevido do aplicativo.",
+      liabilityCallout: "Recomendamos fortemente que decisoes financeiras e fiscais relevantes sejam validadas com um contador ou advogado.",
+      suspensionTitle: "Suspensao e encerramento de conta",
+      suspensionBody: "Podemos suspender ou encerrar contas que violem estes Termos, pratiquem fraude ou coloquem em risco a seguranca de outros usuarios. Voce pode solicitar o encerramento e exclusao da sua conta a qualquer momento \u2014 veja nossa Politica de Privacidade e a pagina de exclusao de conta.",
+      changesTitle: "Alteracoes nestes Termos",
+      changesBody: "Podemos atualizar estes Termos periodicamente. Mudancas relevantes serao comunicadas dentro do aplicativo. O uso continuado apos a atualizacao representa aceite dos novos Termos.",
+      lawTitle: "Lei aplicavel e foro",
+      lawBody: "Estes Termos sao regidos pelas leis da Republica Federativa do Brasil, ressalvado o foro do domicilio do consumidor quando aplicavel.",
+      contactTitle: "Contato",
+      contactBody: "Duvidas sobre estes Termos: <span class=\"contact\">support@domie.app</span>.",
+      footerLinkPrivacy: "Politica de Privacidade",
+      footer: "\u00a9 2026 Domie \u00b7 domie.app \u00b7 Contato: support@domie.app"
+    },
+    en: {
+      eyebrow: "Domie \u00b7 Terms",
+      title: "Terms of Use",
+      lastUpdated: "Last updated: July 2026",
+      aboutTitle: "About Domie",
+      aboutBody: "Domie is an app that helps household employers organize and comply with their labor obligations toward domestic workers governed by Brazil's CLT (Complementary Law 150/2015), including payroll, eSocial filings (DAE), vacation, 13th salary, time tracking, transit benefits and termination calculations. Domie is an organization and support tool \u2014 it does not replace an accountant, labor attorney or legal counsel, and is not responsible for the accuracy of information entered by the user nor for the employer's compliance with legal obligations toward eSocial, the Federal Revenue Service, FGTS or any other authority.",
+      whoTitle: "Who can use Domie",
+      who1: "You must be at least 18 years old and have full legal capacity to create an employer account.",
+      who2: "Access is exclusively via Google or Apple ID \u2014 Domie does not use email/password login.",
+      who3: "Household workers may have access to their own self-service area, restricted to their own labor data, upon invitation from the employer.",
+      who4: "You are responsible for keeping the account linked to your Google or Apple ID secure.",
+      employerTitle: "Employer responsibilities",
+      employerIntro: "By using Domie, you represent that:",
+      employer1: "The information you enter (employee data, salary, schedule, hire date, etc.) is true and your responsibility.",
+      employer2: "You are legally responsible for complying with the labor and tax obligations arising from the domestic employment relationship, including submitting eSocial events and paying DAE filings by their legal deadlines.",
+      employer3: "Domie presents calculations and reminders as decision support, but final review and submission of information to the relevant authorities is your responsibility.",
+      employer4: "You will not use the app for unlawful or fraudulent purposes, or to circumvent the employee's labor rights.",
+      employeeTitle: "Employee responsibilities (self-service access)",
+      employee1: "Employee access is limited to their own labor data (payslips, vacation, recorded working hours, etc.), provided by the employer.",
+      employee2: "The employee is not responsible for the accuracy of data entered by the employer, but may report discrepancies through Domie's support channels.",
+      subscriptionTitle: "Domie Plus (subscription)",
+      subscription1: "Some Domie features are free; others require a paid subscription (Domie Plus).",
+      subscription2: "Subscriptions are processed by the app stores (Google Play / Apple App Store) and are subject to those platforms' billing, auto-renewal and cancellation policies.",
+      subscription3: "Prices shown in the app are set by the respective store and may vary by region.",
+      subscription4: "Cancellation can be done at any time directly in the app store; access to Plus features remains active until the end of the period already paid for.",
+      subscriptionCallout: "Cancelling or letting the subscription expire does not remove or block access to your existing labor records \u2014 it only restricts access to advanced features, ensuring you never lose access to data that may be required for labor audits.",
+      ipTitle: "Intellectual property",
+      ipBody: "The app, its brand, design, text and code are owned by Domie and protected by intellectual property law. You receive a limited, personal, non-transferable license to use the app under these Terms.",
+      liabilityTitle: "Limitation of liability",
+      liabilityIntro: "To the maximum extent permitted by Brazilian law:",
+      liability1: "Domie does not guarantee that tax and labor calculations will be free of errors arising from legislative changes not yet reflected in the app.",
+      liability2: "Domie is not liable for fines, penalties or losses resulting from incorrect data entered by the user, missed deadlines, unavailability of third-party systems (such as eSocial/gov.br), or misuse of the app.",
+      liabilityCallout: "We strongly recommend that significant financial and tax decisions be validated with an accountant or attorney.",
+      suspensionTitle: "Account suspension and termination",
+      suspensionBody: "We may suspend or terminate accounts that violate these Terms, engage in fraud, or put other users' security at risk. You may request the closure and deletion of your account at any time \u2014 see our Privacy Policy and the account deletion page.",
+      changesTitle: "Changes to these Terms",
+      changesBody: "We may update these Terms periodically. Material changes will be communicated within the app. Continued use after an update constitutes acceptance of the new Terms.",
+      lawTitle: "Governing law",
+      lawBody: "These Terms are governed by the laws of the Federative Republic of Brazil, without prejudice to the consumer's domicile forum where applicable.",
+      contactTitle: "Contact",
+      contactBody: "Questions about these Terms: <span class=\"contact\">support@domie.app</span>.",
+      footerLinkPrivacy: "Privacy Policy",
+      footer: "\u00a9 2026 Domie \u00b7 domie.app \u00b7 Contact: support@domie.app"
+    }
+  };
+
+  function setLang(lang){
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.innerHTML = dict[lang][el.getAttribute('data-i18n')];
+    });
+    document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    localStorage.setItem('domie-lang', lang);
+  }
+
+  const saved = localStorage.getItem('domie-lang');
+  const browserLang = navigator.language && navigator.language.startsWith('pt') ? 'pt' : 'en';
+  setLang(saved || browserLang);
+</script>
+
+</body>
+</html>
