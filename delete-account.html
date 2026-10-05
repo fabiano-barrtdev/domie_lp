@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index,follow">
 <title>Excluir conta — Domie</title>
-<meta name="description" content="Como solicitar a exclusão da sua conta e dados no Domie.">
+<meta name="description" content="Como solicitar a exclusão da sua conta e dos seus dados no Domie, com ou sem o aplicativo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -59,6 +60,11 @@
     background:var(--gold);
     color:#fff;
   }
+  .lang-toggle button:focus-visible,
+  a:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+  }
   main{
     max-width:720px;
     margin:0 auto;
@@ -97,10 +103,11 @@
   }
   ol, ul{
     padding-left:20px;
-    margin:0;
+    margin:0 0 14px;
   }
   li{ margin-bottom:8px; }
   p{ margin:0 0 14px; }
+  .card > :last-child{ margin-bottom:0; }
   .callout{
     background:var(--gold-soft);
     border-radius:12px;
@@ -108,6 +115,9 @@
     font-size:14.5px;
     color:#7A5A24;
   }
+  .callout p{ margin:0 0 8px; }
+  .callout ul{ margin:0; }
+  .callout li{ margin-bottom:6px; }
   .contact{
     font-weight:600;
     color:var(--ink);
@@ -120,15 +130,19 @@
     color:var(--ink-soft);
   }
   a{ color:var(--gold); }
+  @media (max-width:520px){
+    .card{ padding:22px 20px; }
+    h1{ font-size:28px; }
+  }
 </style>
 </head>
 <body>
 
 <header>
   <a class="brand" href="https://domie.app">Domie</a>
-  <div class="lang-toggle">
-    <button id="btn-pt" class="active" onclick="setLang('pt')">PT</button>
-    <button id="btn-en" onclick="setLang('en')">EN</button>
+  <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+    <button id="btn-pt" class="active" type="button" onclick="setLang('pt')">PT</button>
+    <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
   </div>
 </header>
 
@@ -139,106 +153,151 @@
 
   <div class="card">
     <h2 data-i18n="inAppTitle"></h2>
-    <ol>
-      <li data-i18n="inAppStep1"></li>
-      <li data-i18n="inAppStep2"></li>
-      <li data-i18n="inAppStep3"></li>
-    </ol>
+    <ol data-i18n-list="inAppSteps"></ol>
+    <p data-i18n="inAppGrace"></p>
   </div>
 
   <div class="card">
     <h2 data-i18n="webTitle"></h2>
     <p data-i18n="webIntro"></p>
-    <ol>
-      <li data-i18n="webStep1"></li>
-      <li data-i18n="webStep2"></li>
-      <li data-i18n="webStep3"></li>
-    </ol>
+    <ol data-i18n-list="webSteps"></ol>
+    <p data-i18n="webTimeline"></p>
   </div>
 
   <div class="card">
-    <h2 data-i18n="whatTitle"></h2>
-    <p data-i18n="whatDeleted"></p>
-    <ul>
-      <li data-i18n="deletedItem1"></li>
-      <li data-i18n="deletedItem2"></li>
-      <li data-i18n="deletedItem3"></li>
-    </ul>
-    <p data-i18n="whatRetained"></p>
-    <div class="callout" data-i18n="legalCallout"></div>
+    <h2 data-i18n="removedTitle"></h2>
+    <p data-i18n="removedIntro"></p>
+    <ul data-i18n-list="removedItems"></ul>
   </div>
 
   <div class="card">
-    <h2 data-i18n="timelineTitle"></h2>
-    <p data-i18n="timelineBody"></p>
+    <h2 data-i18n="retainedTitle"></h2>
+    <p data-i18n="retainedBody"></p>
+    <div class="callout">
+      <p data-i18n="legalIntro"></p>
+      <ul data-i18n-list="legalItems"></ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="beforeTitle"></h2>
+    <p data-i18n="beforeEmployers"></p>
+    <p data-i18n="beforeSubscription"></p>
   </div>
 </main>
 
 <footer data-i18n="footer"></footer>
 
 <script>
+  const mailPt = "mailto:support@domie.app?subject=Exclus%C3%A3o%20de%20conta%20Domie&amp;body=Quero%20excluir%20minha%20conta%20do%20Domie.%0A%0AE-mail%20de%20cadastro%3A%20%0ATipo%20de%20conta%20(empregador%20ou%20funcion%C3%A1rio)%3A%20";
+  const mailEn = "mailto:support@domie.app?subject=Account%20deletion%20Domie&amp;body=I%20want%20to%20delete%20my%20Domie%20account.%0A%0ASign-up%20e-mail%3A%20%0AAccount%20type%20(employer%20or%20employee)%3A%20";
+
   const dict = {
     pt: {
       eyebrow: "Domie · Conta e dados",
       title: "Excluir conta",
-      subtitle: "Você pode solicitar a exclusão da sua conta e dos seus dados a qualquer momento, dentro do app ou por aqui.",
+      subtitle: "Você pode pedir a exclusão da sua conta e dos seus dados no Domie a qualquer momento, como empregador ou como funcionário, com ou sem o aplicativo instalado.",
       inAppTitle: "Pelo aplicativo",
-      inAppStep1: "Abra o Domie e acesse Configurações.",
-      inAppStep2: "Toque em Conta → Excluir conta.",
-      inAppStep3: "Confirme a solicitação. O processo é iniciado imediatamente.",
+      inAppSteps: [
+        "Abra o Domie e entre na sua conta.",
+        "Vá em <strong>Perfil</strong> e toque em <strong>Excluir minha conta</strong>.",
+        "Leia o resumo, digite <strong>EXCLUIR</strong> e confirme."
+      ],
+      inAppGrace: "Depois do pedido, a conta continua funcionando por <strong>7 dias</strong>. Nesse período você pode desistir a qualquer momento, no próprio aplicativo. Passado o prazo, a exclusão é definitiva.",
       webTitle: "Sem o aplicativo instalado",
-      webIntro: "Se você não tem mais o Domie instalado, envie um e-mail solicitando a exclusão:",
-      webStep1: "Envie um e-mail para <span class=\"contact\">support@domie.app</span> com o assunto \"Exclusão de conta\".",
-      webStep2: "Inclua o e-mail ou telefone usado no cadastro, para localizarmos sua conta.",
-      webStep3: "Você receberá uma confirmação assim que a exclusão for concluída.",
-      whatTitle: "O que é excluído e o que é mantido",
-      whatDeleted: "Ao confirmar a exclusão, removemos permanentemente:",
-      deletedItem1: "Dados de perfil (nome, e-mail, foto, preferências)",
-      deletedItem2: "Vínculos entre empregador e empregado doméstico dentro do app",
-      deletedItem3: "Registros de ponto e notificações não vinculados a obrigações fiscais em aberto",
-      whatRetained: "Alguns dados não podem ser apagados imediatamente por exigência legal:",
-      legalCallout: "Registros de folha de pagamento, guias DAE, FGTS e demais dados enviados ao eSocial são mantidos pelo prazo exigido pela legislação trabalhista e tributária brasileira (Lei Complementar 150/2015 e normas fiscais correlatas), mesmo após a exclusão da conta.",
-      timelineTitle: "Prazo de processamento",
-      timelineBody: "Solicitações são processadas em até 30 dias. Após esse período, todos os dados elegíveis para exclusão são removidos permanentemente dos nossos sistemas e dos provedores que processam dados em nosso nome.",
-      footer: "© 2026 Domie · domie.app · Dúvidas: support@domie.app"
+      webIntro: "Se você não tem mais o Domie instalado, peça a exclusão por e-mail:",
+      webSteps: [
+        "Envie um e-mail para <a class=\"contact\" href=\"" + mailPt + "\">support@domie.app</a> a partir do <strong>mesmo endereço de e-mail da sua conta</strong>, com o assunto “Exclusão de conta Domie”.",
+        "Informe se a conta é de empregador ou de funcionário.",
+        "Confirmamos a sua identidade e respondemos em até <strong>15 dias corridos</strong>."
+      ],
+      webTimeline: "O mesmo prazo de 7 dias para desistir vale para o pedido feito por e-mail.",
+      removedTitle: "O que é removido",
+      removedIntro: "Após o prazo de 7 dias, removemos ou anonimizamos:",
+      removedItems: [
+        "nome completo e CPF;",
+        "telefone e e-mail de contato;",
+        "endereço;",
+        "foto de perfil;",
+        "chave PIX e dados bancários."
+      ],
+      retainedTitle: "O que é mantido, e por quê",
+      retainedBody: "Registros de natureza trabalhista ficam retidos por <strong>5 anos</strong>, por exigência legal, e depois são apagados: holerites e recibos de pagamento, registros de ponto, férias e afastamentos, rescisão e verbas rescisórias. Durante esse período eles ficam sem os dados pessoais listados acima e não são usados para nenhuma outra finalidade.",
+      legalIntro: "Base legal da retenção:",
+      legalItems: [
+        "eSocial, “Perguntas Frequentes – Empregador Doméstico”, item 17.03: guardar recibos, TRCT e comprovantes de pagamento por 5 anos;",
+        "Constituição Federal, art. 7º, XXIX: prazo de 5 anos da prescrição trabalhista;",
+        "LGPD (Lei 13.709/2018), art. 16, I: conservação dos dados para cumprir obrigação legal."
+      ],
+      beforeTitle: "Antes de excluir",
+      beforeEmployers: "<strong>Empregadores:</strong> excluir a conta não encerra o vínculo de trabalho nem dispensa as obrigações de rescisão e de eSocial. Os funcionários ativos são avisados do pedido.",
+      beforeSubscription: "<strong>Assinatura:</strong> excluir a conta não cancela a assinatura. Cancele pela App Store ou pelo Google Play antes de excluir.",
+      footer: "© 2026 Domie · <a href=\"/privacy\">Política de Privacidade</a> · <a href=\"/terms\">Termos de Uso</a> · Dúvidas: <a href=\"mailto:support@domie.app\">support@domie.app</a>"
     },
     en: {
       eyebrow: "Domie · Account & data",
       title: "Delete account",
-      subtitle: "You can request deletion of your account and your data at any time, either in the app or here.",
+      subtitle: "You can ask us to delete your Domie account and your data at any time, as an employer or as an employee, with or without the app installed.",
       inAppTitle: "From the app",
-      inAppStep1: "Open Domie and go to Settings.",
-      inAppStep2: "Tap Account → Delete account.",
-      inAppStep3: "Confirm the request. The process starts immediately.",
+      inAppSteps: [
+        "Open Domie and sign in.",
+        "Go to <strong>Perfil</strong> (Profile) and tap <strong>Excluir minha conta</strong> (Delete my account).",
+        "Read the summary, type <strong>EXCLUIR</strong> and confirm."
+      ],
+      inAppGrace: "After the request, your account keeps working for <strong>7 days</strong>. During that period you can cancel the request at any time, in the app. After that, the deletion is final.",
       webTitle: "Without the app installed",
-      webIntro: "If you no longer have Domie installed, send an email requesting deletion:",
-      webStep1: "Email <span class=\"contact\">support@domie.app</span> with the subject \"Account deletion\".",
-      webStep2: "Include the email or phone number used at sign-up, so we can locate your account.",
-      webStep3: "You'll receive confirmation once the deletion is complete.",
-      whatTitle: "What gets deleted and what is kept",
-      whatDeleted: "Once deletion is confirmed, we permanently remove:",
-      deletedItem1: "Profile data (name, email, photo, preferences)",
-      deletedItem2: "Employer–household worker links inside the app",
-      deletedItem3: "Time-tracking records and notifications not tied to open tax obligations",
-      whatRetained: "Some data cannot be deleted immediately due to legal requirements:",
-      legalCallout: "Payroll records, eSocial DAE filings, FGTS data and other information submitted to Brazil's eSocial system are retained for the period required by Brazilian labor and tax law (Complementary Law 150/2015 and related tax rules), even after account deletion.",
-      timelineTitle: "Processing time",
-      timelineBody: "Requests are processed within 30 days. After that period, all data eligible for deletion is permanently removed from our systems and from the processors that handle data on our behalf.",
-      footer: "© 2026 Domie · domie.app · Questions: support@domie.app"
+      webIntro: "If you no longer have Domie installed, request the deletion by e-mail:",
+      webSteps: [
+        "E-mail <a class=\"contact\" href=\"" + mailEn + "\">support@domie.app</a> from the <strong>same e-mail address as your account</strong>, with the subject “Account deletion Domie”.",
+        "Tell us whether it is an employer or an employee account.",
+        "We verify your identity and reply within <strong>15 calendar days</strong>."
+      ],
+      webTimeline: "The same 7-day period to cancel applies to requests made by e-mail.",
+      removedTitle: "What is removed",
+      removedIntro: "After the 7-day period, we remove or anonymize:",
+      removedItems: [
+        "full name and CPF;",
+        "contact phone and e-mail;",
+        "address;",
+        "profile photo;",
+        "PIX key and bank details."
+      ],
+      retainedTitle: "What is kept, and why",
+      retainedBody: "Employment records are kept for <strong>5 years</strong>, as required by law, and then deleted: payslips and payment receipts, time records, vacations and leaves, termination and termination payments. During that period they no longer carry the personal data listed above and are not used for any other purpose.",
+      legalIntro: "Legal basis for retention:",
+      legalItems: [
+        "eSocial, “Perguntas Frequentes – Empregador Doméstico”, item 17.03: keep receipts, the termination statement (TRCT) and proof of payment for 5 years;",
+        "Brazilian Federal Constitution, art. 7, XXIX: 5-year limitation period for labour claims;",
+        "LGPD (Law 13,709/2018), art. 16, I: retention to comply with a legal obligation."
+      ],
+      beforeTitle: "Before you delete",
+      beforeEmployers: "<strong>Employers:</strong> deleting your account does not end the employment relationship or the termination and eSocial obligations. Active employees are notified of the request.",
+      beforeSubscription: "<strong>Subscription:</strong> deleting your account does not cancel your subscription. Cancel it in the App Store or Google Play before deleting.",
+      footer: "© 2026 Domie · <a href=\"/privacy\">Privacy Policy</a> · <a href=\"/terms\">Terms of Use</a> · Questions: <a href=\"mailto:support@domie.app\">support@domie.app</a>"
     }
   };
 
   function setLang(lang){
+    const t = dict[lang];
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.title = lang === 'pt' ? 'Excluir conta — Domie' : 'Delete account — Domie';
     document.querySelectorAll('[data-i18n]').forEach(el => {
-      el.innerHTML = dict[lang][el.getAttribute('data-i18n')];
+      el.innerHTML = t[el.getAttribute('data-i18n')];
+    });
+    document.querySelectorAll('[data-i18n-list]').forEach(el => {
+      el.innerHTML = t[el.getAttribute('data-i18n-list')]
+        .map(item => '<li>' + item + '</li>')
+        .join('');
     });
     document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
     document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-    localStorage.setItem('domie-lang', lang);
+    document.getElementById('btn-pt').setAttribute('aria-pressed', lang === 'pt');
+    document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en');
+    try { localStorage.setItem('domie-lang', lang); } catch (e) {}
   }
 
-  const saved = localStorage.getItem('domie-lang');
+  let saved = null;
+  try { saved = localStorage.getItem('domie-lang'); } catch (e) {}
   const browserLang = navigator.language && navigator.language.startsWith('pt') ? 'pt' : 'en';
   setLang(saved || browserLang);
 </script>
